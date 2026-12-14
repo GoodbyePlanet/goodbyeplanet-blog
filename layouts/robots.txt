@@ -1,0 +1,30 @@
+# AI search and user-initiated fetchers are welcome (OAI-SearchBot, Claude-SearchBot,
+# PerplexityBot, ChatGPT-User, Claude-User, Perplexity-User): they fall under "*".
+# Every post is available as Markdown: append .md to the post URL, or start at
+# {{ "llms.txt" | absURL }}
+
+# Training crawlers: opt out
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: ImagesiftBot
+Disallow: /
+
+# IETF aipref purpose token: opt out of AI training by any crawler that honours it
+User-agent: __usage_ai-training
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}

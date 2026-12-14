@@ -5,6 +5,9 @@
 
   {{ hugo.Generator }}
   <link rel="canonical" href="{{ .Permalink }}" />
+  {{ with .OutputFormats.Get "markdown" }}
+    <link rel="alternate" type="text/markdown" href="{{ .Permalink }}" />
+  {{ end }}
 
   {{ if .IsHome }}
     {{ with .Site.Params.homeMetaContent }}

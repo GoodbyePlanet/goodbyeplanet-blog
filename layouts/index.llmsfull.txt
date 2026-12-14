@@ -1,0 +1,8 @@
+# {{ site.Title }}: all posts
+
+> The full text of every post on {{ site.BaseURL }}, newest first, in Markdown. For a short index with one link per post, see {{ "llms.txt" | absURL }}
+{{ range (where site.RegularPages "Type" "post").ByPublishDate.Reverse }}
+---
+
+{{ partial "post-markdown.md" . }}
+{{ end -}}

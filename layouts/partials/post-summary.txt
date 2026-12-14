@@ -1,0 +1,11 @@
+{{- /* One-line plain-text summary for llms.txt and the .md mirrors. Code blocks are
+       dropped first (as HTML, or as Markdown when rendered for the .md mirrors), otherwise highlighted line numbers ("1 2 3 …") and escaped
+       code leak into the text; images are dropped too. Usage: partial "post-summary.txt" (dict "page" . "len" 160) */ -}}
+{{- .page.Summary
+    | replaceRE `(?s)<div class="highlight">.*?</div>` " "
+    | replaceRE `(?s)<pre.*?</pre>` " "
+    | replaceRE "(?s)```.*?```" " "
+    | replaceRE `!\[[^\]]*\]\([^)]*\)` " "
+    | plainify | htmlUnescape | htmlUnescape
+    | replaceRE `\s+` " " | strings.TrimSpace
+    | truncate .len -}}
