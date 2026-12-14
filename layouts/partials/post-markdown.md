@@ -5,9 +5,11 @@
 {{- $body := .RenderShortcodes -}}
 {{- /* Make links work out of context (and from /post/<slug>.md):
        root-relative "](/x)" gets the site URL, bundle-relative "](x.png)" gets the
-       post URL. Absolute URLs, anchors and mailto: are left alone (they contain ":" or start with "#"). */ -}}
-{{- $body = replaceRE `\]\(/` (printf "](%s/" $base) $body -}}
-{{- $body = replaceRE `\]\(([^/#):\s][^):\s]*)\)` (printf "](%s$1)" .Permalink) $body -}}
+       post URL. Only plain paths match (letters, digits, _ . / % -), so absolute URLs,
+       anchors, mailto: and code that happens to contain "](" (e.g. the JSFuck post)
+       are left alone. */ -}}
+{{- $body = replaceRE `\]\(/([A-Za-z0-9_][A-Za-z0-9_./%-]*)\)` (printf "](%s/$1)" $base) $body -}}
+{{- $body = replaceRE `\]\(([A-Za-z0-9_][A-Za-z0-9_./%-]*)\)` (printf "](%s$1)" .Permalink) $body -}}
 # {{ .Title }}
 
 > {{ partial "post-summary.txt" (dict "page" . "len" 300) }}
