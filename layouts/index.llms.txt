@@ -1,0 +1,17 @@
+# {{ site.Title }}
+
+> Short, practical posts by a software developer about AI and LLMs (RAG, embeddings, reranking, MCP, token costs), OAuth and web authentication, git, vim and JavaScript.
+
+Every post is available as Markdown: append `.md` to its URL (for example {{ "post/rag.md" | absURL }}), or use the links below. The full text of every post in one file: {{ "llms-full.txt" | absURL }}
+
+## Posts
+
+{{ range $p := (where site.RegularPages "Type" "post").ByPublishDate.Reverse -}}
+{{ with $p.OutputFormats.Get "markdown" -}}
+- [{{ $p.Title }}]({{ .Permalink }}): {{ partial "post-summary.txt" (dict "page" $p "len" 160) }}
+{{ end -}}
+{{ end }}
+## Optional
+
+- [RSS feed]({{ "index.xml" | absURL }}): all posts as an RSS feed
+- [Tags]({{ "tags/" | absURL }}): posts grouped by topic
