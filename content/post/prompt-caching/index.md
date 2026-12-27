@@ -54,7 +54,7 @@ Rules: answer in under 50 words.
 User: How do I return an item?
 ```
 
-If the next request repeats the system message and rules, then puts a different question at the bottom, that beginning is potentially reusable. This tiny example illustrates matching; actual caching also requires the prefix to meet the provider's minimum cacheable length and other eligibility rules.[^1]<sup>,</sup>[^2]
+If the next request repeats the system message and rules, then puts a different question at the bottom, that beginning is potentially reusable. This tiny example illustrates matching. Actual caching also requires the prefix to meet the provider's minimum cacheable length and other eligibility rules.[^1]<sup>,</sup>[^2]
 
 Why only the prefix? Because a token's state depends on its position and preceding context. Change something near the top, and the previously cached state from that point onward is no longer reusable.
 
@@ -123,7 +123,7 @@ flowchart TB
     L -->|"full prefix hit"| H1["Reuse prefix KV state<br/>0.1x input rate for cached tokens"]:::cache
     H1 --> H2["Prefill the uncached suffix<br/>ordinary input rate"]:::fresh
 
-    L -->|"no reusable prefix"| M1["Prefill the input and cache the prefix<br/>1.25x TOTAL input rate for written tokens<br/>ordinary input rate for uncached suffix"]:::write
+    L -->|"no reusable prefix"| M1["Prefill all input,<br/>save the prefix<br/><br/>Prefix: 1.25x rate<br/>Question: 1x rate"]:::write
     M1 -.->|"available for later requests"| C
 
     H2 --> D["Generate a new answer<br/>output tokens billed separately"]:::answer
