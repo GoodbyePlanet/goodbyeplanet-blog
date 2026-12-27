@@ -1,7 +1,6 @@
 ---
 title: "Prompt Caching: What Gets Reused, What You Pay For"
 date: 2026-12-27
-draft: true
 tags: [ AI, LLM, Prompt Caching, Inference ]
 authors:
   - Nemanja
