@@ -1278,3 +1278,8 @@ html[data-theme="dark"] {
     fill: #a9afbc !important;
     stroke: #a9afbc !important;
 }
+
+/* Hide the "back to text" arrows after each footnote */
+.footnote-backref {
+    display: none;
+}

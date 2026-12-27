@@ -36,8 +36,6 @@ To pick the next token, the model uses information from earlier tokens. Without 
 - A **Key**: information used to determine how relevant this token is to another token.
 - A **Value**: information that attention can pull from this token.
 
-Each token can attend to itself and earlier tokens, but not future ones. For a fixed prefix and model configuration, adding more tokens therefore doesn't require those earlier KV states to be recomputed.
-
 Prefill builds the KV state for the prompt. During decode, the model reuses the stored state and extends it as it processes newly generated tokens.
 
 The **KV cache** is that collection of saved vectors across the attention layers. During generation, the active cache usually lives in GPU memory, alongside the weights. Between requests, serving systems may retain or offload reusable state rather than keeping everything in the same GPU memory allocation.[^1]
@@ -51,7 +49,7 @@ So a cached prompt is not a cached reply. Ask the same question twice and you ca
 A prefix is the beginning of the model's input. Here's a simplified chat request:
 
 ```text
-System: You are the support bot for Acme.
+System: You are the support bot for an online store.
 Rules: answer in under 50 words.
 User: How do I return an item?
 ```
@@ -133,17 +131,9 @@ flowchart TB
     D --> O["Fresh response"]:::answer
 {{< /mermaid >}}
 
-*Illustrative Anthropic five-minute-cache pricing using the standard 0.1× read multiplier. Partial hits are omitted.*
-
 ### Conclusion
 
 Prompt caching gives you a practical way to reduce repeated input work. You can't choose the provider's GPUs, but you can choose a prompt layout that makes reuse possible: stable instructions, tools and reference documents first, followed by content that changes per request.
-
----
-
-#### Sources
-
-*Documentation checked December 24, 2026. Prices, eligibility thresholds and API controls can change.*
 
 [^1]: [OpenAI — Prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching) — KV-state reuse, exact prefix matching, model-specific pricing, retention and routing.
 [^2]: [Anthropic — Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) — cache lifetimes, pricing multipliers, minimum cacheable lengths and cache availability.
