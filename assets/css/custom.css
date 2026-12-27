@@ -464,6 +464,17 @@ main b {
     font-weight: 500;
 }
 
+/* Table rows whose first cell is bold (subheadings, totals) get a tint: the site
+   font has no bold weight, so bold alone is invisible inside a table. Opaque
+   colors, because the dark theme makes every child inherit the background. */
+main tr:has(> td:first-child > strong) {
+    background-color: #ececec;
+}
+
+:root[data-theme="dark"] main tr:has(> td:first-child > strong) {
+    background-color: #343944;
+}
+
 /* Ngrok-style typography: muted body copy, full-opacity emphasis for hierarchy */
 main p,
 main li,
@@ -1254,4 +1265,16 @@ html[data-theme="dark"] {
         transition: none;
         animation: none;
     }
+}
+
+/* Mermaid flowchart arrows are dark navy by default, which disappears on the
+   dark theme. !important beats the id-scoped styles Mermaid injects in the SVG. */
+:root[data-theme="dark"] .mermaid .flowchart-link {
+    stroke: #a9afbc !important;
+}
+
+:root[data-theme="dark"] .mermaid .marker,
+:root[data-theme="dark"] .mermaid .arrowMarkerPath {
+    fill: #a9afbc !important;
+    stroke: #a9afbc !important;
 }
