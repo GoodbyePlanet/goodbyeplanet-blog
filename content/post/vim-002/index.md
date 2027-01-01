@@ -15,7 +15,7 @@ First, open [Vim.js](https://wang-lu.com/vim.js/emterpreter/vim.html) and do thi
 {{</ cmd >}}
 
 Then let's say we have something like this:
-![Vim](/images/vim.png)
+![Vim](assets/vim.webp)
 
 My cursor is at line 1. And I want to jump all the way down to the *var LibraryVIM*. Copy *LibraryVIM*, then I want to go up
 above the line where *vim_lib.js* is and paste what I've copied. 

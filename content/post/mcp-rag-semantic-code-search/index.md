@@ -6,7 +6,7 @@ authors:
   - Nemanja
 ---
 
-[![Click to zoom](semcode.png)](semcode.png)
+[![Click to zoom](semcode.webp)](semcode.webp)
 
 #### Introduction
 

@@ -6,7 +6,7 @@ authors:
   - Nemanja
 ---
 
-[![Click to zoom](contextual-retrieval.png)](contextual-retrieval.png)
+[![Click to zoom](contextual-retrieval.webp)](contextual-retrieval.webp)
 
 
 In previous posts, we have discussed the RAG systems and how they work. We have also discussed the problem of 

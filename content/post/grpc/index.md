@@ -31,7 +31,7 @@ I have three services. "*api-gateway*" which is implemented in Typescript. It's 
 endpoints, it also acts as a **gRPC** client which communicates with "*user-service*" implemented in Python. This service acts as a both
 **gRPC** server and client. "*user-service*" is also a client for the third "*order-service*" which is **gRPC** server implemented in Java.
 
-![gPRC-diagram](/images/grpcdiagram.png)
+![gPRC-diagram](assets/grpcdiagram.webp)
 
 Here is the [Github Repo](https://github.com/GoodbyePlanet/grpc_example).
 Clone it or fork it, and play around with it. The best way to learn is by implementing something on your own :).

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 30 750 280" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="15" fill="var(--sk-ink, #5c5c5c)">
+  <defs>
+    <filter id="vram-to-chip-wobble" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="5"/>
+    </filter>
+  </defs>
+  <g filter="url(#vram-to-chip-wobble)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="var(--sk-orange, #ffb347)">
+      <rect x="60" y="40" width="320" height="86" rx="20" fill="var(--sk-orange-fill, #fff3df)"/>
+      <path fill="none" d="M220 132v72m-9-22 9 22 9-22"/>
+    </g>
+    <g stroke="var(--sk-teal, #2f9e8f)">
+      <rect x="60" y="214" width="320" height="86" rx="20" fill="var(--sk-teal-fill, #e4f4f1)"/>
+      <path fill="none" d="M382 257C480 272 545 275 562 250 590 210 590 130 562 92 545 68 480 72 386 83m24-12-24 12 25 8"/>
+    </g>
+  </g>
+  <g font-size="20" font-weight="500">
+    <text x="86" y="81" fill="var(--sk-orange, #ffb347)">GPU VRAM</text>
+    <text x="86" y="255" fill="var(--sk-teal, #2f9e8f)">GPU chip</text>
+  </g>
+  <text x="86" y="108">35 GB — never leaves</text>
+  <text x="86" y="282">multiply-add, then discard</text>
+  <text x="242" y="173">copy one small block (a few MB)</text>
+  <text x="605" y="147">next block …<tspan x="605" dy="24">until all 35 GB has</tspan><tspan x="605" dy="24">passed the chip</tspan></text>
+</svg>

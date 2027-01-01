@@ -6,7 +6,7 @@ authors:
   - Nemanja
 ---
 
-[![Click to zoom](/images/authorization-code-flow.png)](/images/authorization-code-flow.png)
+[![Click to zoom](assets/authorization-code-flow.webp)](assets/authorization-code-flow.webp)
 
 Let's explore how *Authorization Code Flow* with PKCE (Proof Key For Code Exchange) extension works in OAuth 2.0. 
 

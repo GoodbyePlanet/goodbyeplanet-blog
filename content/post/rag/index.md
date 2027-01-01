@@ -6,13 +6,13 @@ authors:
     - Nemanja
 ---
 
-[![Click to zoom](rag.png)](rag.png)
+[![Click to zoom](rag.webp)](rag.webp)
 
 RAG (Retrieval-Augmented Generation) is a technique that addresses the limitation of LLMs not having domain-specific
 or up-to-date knowledge by augmenting the model’s responses with relevant information retrieved from an
 external data source.
 
-[![Click to zoom](/images/rag.png)](/images/rag.png)
+[![Click to zoom](assets/rag-flow.webp)](assets/rag-flow.webp)
 
 This is a traditional **RAG** system that uses bi-encoders for Indexing (Ingestion Phase) as well as for Retrieval
 (Query Phase). To ensure that each vector represents a small, focused piece of information, we split the documents

@@ -5,3 +5,8 @@
 resources/
 public/
 .vercel
+
+# Image originals: run scripts/optimize-images.py and commit the .webp
+content/**/*.png
+content/**/*.jpg
+content/**/*.jpeg

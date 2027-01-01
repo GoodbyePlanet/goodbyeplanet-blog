@@ -1,0 +1,17 @@
+{{- /*
+  Inline SVG diagram: one file, both themes, sharp at any zoom.
+
+  Usage:  {{< sketch src="assets/diagram.svg" alt="What the diagram shows" >}}
+
+  Colours come from the --sk-* variables in assets/css/custom.css. Write them
+  in the SVG as var(--sk-teal, #2f9e8f); the fallback keeps the file readable
+  when opened on its own. Prefix ids with the file name, since every inline SVG
+  on a page shares one id namespace.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- with .Page.Resources.Get $src -}}
+  {{- .Publish -}}
+  <div class="sketch" role="img" aria-label="{{ $.Get "alt" }}">{{ .Content | safeHTML }}</div>
+{{- else -}}
+  {{- errorf "sketch: %q not found in %s" $src .Page.File.Path -}}
+{{- end -}}

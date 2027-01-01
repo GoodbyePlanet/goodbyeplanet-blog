@@ -1,0 +1,32 @@
+{{- /*
+  The one place where post images become <img> tags. Called by the Markdown
+  image hook (_default/_markup/render-image.html) and the themeimg shortcode.
+
+  Expects: page, src, alt. Files in the page bundle get responsive WebP
+  variants plus width/height, so the browser picks a fitting size and the text
+  does not jump. Anything else (external URLs, /images/…) is passed through.
+*/ -}}
+{{- $src := .src -}}
+{{- $alt := .alt -}}
+{{- with .page.Resources.Get $src -}}
+  {{- $img := . -}}
+  {{- if eq .MediaType.SubType "svg" -}}
+    <img src="{{ .RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  {{- else -}}
+    {{- if ne .MediaType.SubType "webp" -}}
+      {{- errorf "%s: %q is not a WebP master. Run: uv run scripts/optimize-images.py" $.page.File.Path $src -}}
+    {{- end -}}
+    {{- $set := slice -}}
+    {{- range slice 800 1200 1920 -}}
+      {{- if lt . $img.Width -}}
+        {{- with $img.Resize (printf "%dx webp q80" .) -}}
+          {{- $set = $set | append (printf "%s %dw" .RelPermalink .Width) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $set = $set | append (printf "%s %dw" .RelPermalink .Width) -}}
+    <img class="post-img" src="{{ .RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="(max-width: 45em) 100vw, 60rem" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  {{- end -}}
+{{- else -}}
+  <img src="{{ $src | safeURL }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+{{- end -}}
