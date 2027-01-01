@@ -6,7 +6,7 @@ authors:
   - Nemanja
 ---
 
-{{< themeimg src="prompt-caching.jpg" alt="Click to zoom" >}}
+{{< themeimg src="prompt-caching.webp" alt="Click to zoom" >}}
 
 **Prompt caching** is an LLM optimization technique that saves intermediate state for the beginning of a prompt, so the model doesn't have to recompute it when later requests start the same way. API providers offer discounted rates for those reused tokens, and responses can start sooner.
 

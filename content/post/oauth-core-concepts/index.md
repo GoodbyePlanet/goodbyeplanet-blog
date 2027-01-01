@@ -6,7 +6,7 @@ authors:
     - Nemanja
 ---
 
-[![Click to zoom](/images/core-concepts.png)](/images/core-concepts.png)
+[![Click to zoom](assets/core-concepts.webp)](assets/core-concepts.webp)
 
 Let's explore core OAuth 2.0 concepts.
 

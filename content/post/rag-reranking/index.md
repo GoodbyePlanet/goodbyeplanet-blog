@@ -6,7 +6,7 @@ authors:
     - Nemanja
 ---
 
-[![Click to zoom](rag-reranking.png)](rag-reranking.png)
+[![Click to zoom](rag-reranking.webp)](rag-reranking.webp)
 
 RAG re-ranking is the process of re-ordering retrieved documents using a more accurate
 relevance model so the LLM sees the best possible context. Let's break it down.

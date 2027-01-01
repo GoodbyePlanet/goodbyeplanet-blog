@@ -37,11 +37,11 @@
                     {{ $image := .Resources.GetMatch "featured-image*" }}
                     {{ if not $image }}
                     {{/* Cards always show the light variant: the grid keeps a
-                         light letterbox in both themes, and "<name>-dark.png"
-                         sorts ahead of "<name>.png", so a plain GetMatch would
+                         light letterbox in both themes, and "<name>-dark.webp"
+                         sorts ahead of "<name>.webp", so a plain GetMatch would
                          pick the dark one. See layouts/shortcodes/themeimg.html
                          for the in-post, theme-aware pairing. */}}
-                    {{ range .Resources.Match "{*.jpg,*.png,*.webp}" }}
+                    {{ range .Resources.Match "*.webp" }}
                     {{ if and (not $image) (not (strings.Contains .Name "-dark.")) }}
                     {{ $image = . }}
                     {{ end }}

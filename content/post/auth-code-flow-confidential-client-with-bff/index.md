@@ -6,7 +6,7 @@ authors:
   - Nemanja
 ---
 
-[![Click to zoom](/images/authoirzation-code-flow-confidential-client.png)](/images/authoirzation-code-flow-confidential-client.png)
+[![Click to zoom](assets/authorization-code-flow-confidential-client.webp)](assets/authorization-code-flow-confidential-client.webp)
 
 Let's explore how *Authorization Code Flow* works for Confidential client using
 BFF ([Backend For Frontend](https://auth0.com/blog/the-backend-for-frontend-pattern-bff/)).

@@ -20,10 +20,10 @@ I've made some drawings in the excalidraw app. You can find it [here](https://ex
 Or look at the images below.
 
 Registration flow:
-[![Click to zoom](/images/passkeys-registration-flow.png)](/images/passkeys-registration-flow.png)
+[![Click to zoom](assets/passkeys-registration-flow.webp)](assets/passkeys-registration-flow.webp)
 
 Authentication flow:
-[![Click to zoom](/images/passkeys-authentication-flow.png)](/images/passkeys-authentication-flow.png)
+[![Click to zoom](assets/passkeys-authentication-flow.webp)](assets/passkeys-authentication-flow.webp)
 
 I've implemented passkey service using Golang, you can find it [here](https://github.com/GoodbyePlanet/passkey-service).
 

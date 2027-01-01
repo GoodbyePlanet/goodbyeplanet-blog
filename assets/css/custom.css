@@ -616,6 +616,45 @@ main .accent-teal {
     display: inline;
 }
 
+/* Post images carry width/height (see layouts/partials/img.html) so their space
+   is reserved up front; contain keeps the ratio when max-height kicks in. */
+.post-img {
+    height: auto;
+    object-fit: contain;
+}
+
+a:has(> .post-img) {
+    border-bottom: none;
+}
+
+/* Inline SVG diagrams (see layouts/shortcodes/sketch.html). */
+:root {
+    --sk-ink: #5c5c5c;
+    --sk-orange: #ffb347;
+    --sk-orange-fill: #fff3df;
+    --sk-teal: #2f9e8f;
+    --sk-teal-fill: #e4f4f1;
+}
+
+:root[data-theme="dark"] {
+    --sk-ink: #c9cdd3;
+    --sk-orange: #ffb347;
+    --sk-orange-fill: #3d3120;
+    --sk-teal: #4fd8c4;
+    --sk-teal-fill: #203a37;
+}
+
+.sketch svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.sketch text,
+.sketch tspan {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
 .nav-list-top {
     display: flex;
     flex-wrap: wrap;
