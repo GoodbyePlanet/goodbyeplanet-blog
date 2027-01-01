@@ -1,0 +1,28 @@
+{
+  "post": "vim-002",
+  "thesis": "With relative line numbers you know exactly how far away a line is, so you get there in one jump instead of pressing j all the way.",
+  "metaphor": "A planet ruled into thirty lines. Instead of walking down them one by one, a single great leap goes from the top line to the twenty-ninth below it, and a second one comes back.",
+  "seed": 23,
+  "let": { "line": "(y*0.5 + 0.5)*30" },
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "planet": {
+        "at": [-0.2, 0],
+        "r": 0.42,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [
+          {
+            "crust": "pick(fract(line) < 0.16, 0.0, 0.5 + 0.25*mod(floor(line), 2) + 0.35*(fbm(x*2, y*30, z*2, 3) - 0.5))",
+            "ramp": ["black", "coal", "stone", "ash"],
+            "relief": 0.1
+          }
+        ]
+      }
+    },
+    { "swarm": { "n": 40, "x": "0.02 + 2.1*t*(1 - t)", "y": "0.385 - 0.77*t", "r": 0.008, "ramp": ["ink"] } },
+    { "swarm": { "n": 34, "x": "0.02 + 1.5*t*(1 - t)", "y": "-0.385 + 0.77*t", "r": 0.0045, "ramp": ["ink"] } },
+    { "swarm": { "n": 2, "x": 0.02, "y": "pick(i == 0, 0.385, -0.385)", "r": 0.024, "ramp": ["ink"] } }
+  ],
+  "rocket": { "path": [[0.56, 0.12], [0.72, 0.16], [0.79, 0.38]], "size": 0.045}
+}

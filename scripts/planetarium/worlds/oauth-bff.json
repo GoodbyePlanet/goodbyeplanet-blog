@@ -1,0 +1,57 @@
+{
+  "post": "oauth-bff",
+  "thesis": "Tokens kept in the browser can be stolen by a script, so the backend for frontend keeps them on the server and gives the browser only a session cookie.",
+  "metaphor": "The bright tokens are locked behind bars deep inside the big planet. The small world out front has nothing but a thin thread to it, so the spikes closing in on it find it empty.",
+  "seed": 79,
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "swarm": {
+        "n": 2,
+        "x": "pick(i == 0, -0.6, 0.0)",
+        "y": 0.02,
+        "r": 0,
+        "ramp": ["ink"],
+        "link": { "width": 0.004, "ink": "ink" }
+      }
+    },
+    {
+      "planet": {
+        "at": [0.24, 0],
+        "r": 0.38,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.4,
+            "solid": "hypot(x + 0.05, y) > 0.55 || z < 0 || fract(x*5.5 + 0.1) < 0.3",
+            "crust": "0.2 + 0.5*fbm(x*3, y*3, z*3, 5) + 0.35*(abs(hypot(x + 0.05, y) - 0.62) < 0.05)*(z > 0)",
+            "ramp": ["black", "coal", "stone", "ash"]
+          },
+          {
+            "r": 0.72,
+            "relief": 0.3,
+            "crust": "0.35 + 0.9*cellid(x*5, y*5, z*5)*smoothstep(0, 0.15, crack(x*5, y*5, z*5))",
+            "glow": 0.95,
+            "ramp": ["stone", "bone", "white", "white"]
+          }
+        ]
+      }
+    },
+    { "shape": { "at": [-0.6, 0.02], "inside": "0.075 - hypot(x, y)", "ramp": ["paper"] } },
+    { "shape": { "at": [-0.6, 0.02], "inside": "0.004 - abs(hypot(x, y) - 0.075)", "ramp": ["ink"], "alpha": 1} },
+    {
+      "swarm": {
+        "n": 17,
+        "at": [-0.6, 0.02],
+        "form": "diamond",
+        "x": "(0.17 + 0.05*h)*cos(0.5 + 5.3*t)",
+        "y": "(0.17 + 0.05*h)*sin(0.5 + 5.3*t)",
+        "r": 0.011,
+        "wide": 4.2,
+        "spin": "0.5 + 5.3*t",
+        "ramp": ["ink"]
+      }
+    }
+  ],
+  "rocket": { "path": [[0.56, 0.22], [0.68, 0.26], [0.8, 0.39]], "size": 0.045}
+}

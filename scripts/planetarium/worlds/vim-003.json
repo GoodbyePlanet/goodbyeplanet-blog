@@ -1,0 +1,72 @@
+{
+  "post": "vim-003",
+  "thesis": "Inside a line you can jump straight to the character you want, or to either end, without stepping over everything in between.",
+  "metaphor": "A long horizon crowded with towers, one per character. The path touches only the few it was aiming for and sails over all the others.",
+  "seed": 29,
+  "let": { "tower": "0.025 + 0.075*h*h" },
+  "sky": { "stars": 110},
+  "layers": [
+    {
+      "planet": {
+        "at": [0, -1.62],
+        "r": 1.5,
+        "halo": { "ink": "smoke", "size": 0.06, "strength": 0.7},
+        "shells": [{"relief": 0.3, "crust": "0.1 + 0.5*fbm(x*9, y*9, z*9, 5)", "ramp": ["black", "coal", "stone"]}]
+      }
+    },
+    {
+      "swarm": {
+        "n": 54,
+        "form": "box",
+        "x": "-0.8 + 1.6*t",
+        "y": "-0.12 - 0.231*pow(x/0.8, 2) + tower/2 - 0.02",
+        "r": "tower/2",
+        "wide": "0.018/tower",
+        "ramp": ["stone", "ash"],
+        "tone": "h"
+      }
+    },
+    {
+      "swarm": {
+        "n": 4,
+        "form": "box",
+        "x": "choose(i, -0.8, -0.257, 0.226, 0.8)",
+        "y": "-0.11 - 0.231*pow(x/0.8, 2)",
+        "r": 0.03,
+        "wide": 0.34,
+        "ramp": ["ink"]
+      }
+    },
+    {
+      "swarm": {
+        "n": 60,
+        "x": "mix(-0.8, -0.257, t)",
+        "y": "-0.085 - 0.231*pow(x/0.8, 2) + 4*0.2*t*(1 - t)",
+        "r": 0,
+        "ramp": ["ink"],
+        "link": { "width": 0.006, "ink": "ink" }
+      }
+    },
+    {
+      "swarm": {
+        "n": 60,
+        "x": "mix(-0.257, 0.226, t)",
+        "y": "-0.085 - 0.231*pow(x/0.8, 2) + 4*0.27*t*(1 - t)",
+        "r": 0,
+        "ramp": ["ink"],
+        "link": { "width": 0.006, "ink": "ink" }
+      }
+    },
+    {
+      "swarm": {
+        "n": 60,
+        "x": "mix(0.226, 0.8, t)",
+        "y": "-0.085 - 0.231*pow(x/0.8, 2) + 4*0.17*t*(1 - t)",
+        "r": 0,
+        "ramp": ["ink"],
+        "link": { "width": 0.006, "ink": "ink" }
+      }
+    }
+  ],
+  "rocket": { "path": [[-0.1, 0.3], [0.1, 0.38], [0.34, 0.39]], "size": 0.045}
+}

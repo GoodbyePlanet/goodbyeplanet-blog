@@ -1,0 +1,47 @@
+{
+  "post": "zod-env",
+  "thesis": "A schema says what shape the environment variables must have, so what does not fit is caught before the code relies on it.",
+  "metaphor": "A world with three round sockets, and three round stones on course for them, each to its own. The square one does not fit anywhere and stays outside.",
+  "seed": 31,
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "planet": {
+        "at": [-0.3, 0],
+        "r": 0.39,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.3,
+            "solid": "!(hypot(x - 0.28, y - 0.55) < 0.2 && z > 0) && !(hypot(x - 0.52, y - 0.02) < 0.2 && z > 0) && !(hypot(x - 0.28, y - -0.52) < 0.2 && z > 0)",
+            "crust": "0.25 + 0.45*fbm(x*2, y*2, z*2, 5) + 0.3*(fract(lat*6) < 0.06 || fract(lon*6) < 0.06)",
+            "ramp": ["black", "coal", "stone", "ash"]
+          },
+          { "r": 0.86, "crust": 0.0, "glow": 1, "ramp": ["black"] }
+        ]
+      }
+    },
+    {
+      "swarm": {
+        "n": 36,
+        "x": "mix(choose(floor(i/12), -0.14, -0.03, -0.14), choose(floor(i/12), 0.38, 0.5, 0.3), mod(i, 12)/11)",
+        "y": "choose(floor(i/12), 0.215, 0.01, -0.205) + choose(floor(i/12), 0.08, 0, -0.06)*mod(i, 12)/11",
+        "r": 0.0045,
+        "ramp": ["ink"],
+        "alpha": "mod(i, 12) > 2"
+      }
+    },
+    {
+      "swarm": {
+        "n": 3,
+        "form": "ball",
+        "x": "choose(i, 0.4, 0.52, 0.32)",
+        "y": "choose(i, 0.298, 0.01, -0.267)",
+        "r": 0.075,
+        "ramp": ["bone"]
+      }
+    },
+    { "swarm": { "n": 1, "form": "box", "x": 0.72, "y": -0.3, "r": 0.05, "spin": 0.5, "ramp": ["ink"] } }
+  ],
+  "rocket": { "path": [[0.55, 0.2], [0.68, 0.24], [0.79, 0.38]], "size": 0.045}
+}

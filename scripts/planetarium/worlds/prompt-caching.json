@@ -1,0 +1,29 @@
+{
+  "post": "prompt-caching",
+  "thesis": "Work done on the beginning of a prompt can be frozen and reused, so only what comes after the matching prefix has to be computed again.",
+  "metaphor": "A world read from left to right: everything up to one exact seam is set in pale, still tiles, already computed, and only the last slice is molten. Of the twenty moons above it one is solid, the request that did the work; the other nineteen are empty outlines that reuse it.",
+  "seed": 12,
+  "light": [-0.55, 0.55, 0.65],
+  "sky": { "stars": 120 },
+  "layers": [
+    { "planet": {
+      "at": [0, -0.13], "r": 0.33,
+      "halo": { "ink": "smoke", "size": 0.3, "strength": 0.5 },
+      "shells": [
+        { "solid": "x < 0.36", "relief": 0.5,
+          "crust": "0.15 + 0.6*cellid(floor(x*13)*3.1, y*5, z*5) * smoothstep(0, 0.12, crack(floor(x*13)*3.1, y*5, z*5)) + 0.25*(fract(x*13) > 0.9)",
+          "ramp": ["stone", "ash", "bone", "white"] },
+        { "r": 0.97, "glow": "0.95",
+          "crust": "pow(1 - smoothstep(0, 0.3, crack(x*4, y*4, z*4)), 2) + 0.2*fbm(x*6, y*6, z*6, 4) - 0.08",
+          "ramp": ["black", "coal", "white", "white"] }
+      ] } },
+    { "swarm": {
+      "n": 20, "form": "hoop", "at": [0, -0.13],
+      "x": "0.66*cos(pi*(0.93 - 0.86*t))", "y": "0.5*sin(pi*(0.93 - 0.86*t))",
+      "r": "pick(i == 0, 0, 0.018)", "ramp": ["ink"] } },
+    { "swarm": {
+      "n": 1, "at": [0, -0.13], "x": "0.66*cos(pi*0.93)", "y": "0.5*sin(pi*0.93)",
+      "r": 0.03, "glow": 2.5, "ramp": ["ink"] } }
+  ],
+  "rocket": { "path": [[0.27, -0.24], [0.52, -0.33], [0.76, -0.2]], "size": 0.045 }
+}

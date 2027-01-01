@@ -1,0 +1,80 @@
+{
+  "post": "oauth-core-concepts",
+  "thesis": "OAuth is four parties with one job each: the owner allows it, the client asks, one server issues the token and another accepts it.",
+  "metaphor": "Four different worlds share a single orbit. None of them touches another; the only things that travel between them are small bright tokens.",
+  "seed": 59,
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "swarm": {
+        "n": 300,
+        "x": "0.62*cos(t*tau)",
+        "y": "0.29*sin(t*tau)",
+        "r": 0,
+        "ramp": ["ink"],
+        "link": { "width": 0.005, "ink": "ink" }
+      }
+    },
+    {
+      "planet": {
+        "at": [0, 0.29],
+        "r": 0.1,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [{"relief": 0.4, "crust": "0.2 + 0.7*fbm(x*3, y*3, z*3, 5)", "ramp": ["black", "stone", "bone"]}]
+      }
+    },
+    {
+      "planet": {
+        "at": [-0.62, 0],
+        "r": 0.15,
+        "roll": -20,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [{"relief": 0.3, "crust": "0.5 + 0.45*sin(lat*14)", "ramp": ["black", "stone", "bone"]}]
+      }
+    },
+    {
+      "planet": {
+        "at": [0.62, 0],
+        "r": 0.15,
+        "roll": 15,
+        "tip": 12,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.25,
+            "crust": "0.2 + 0.7*(fract(lat*4) < 0.13 || fract(lon*4) < 0.13)",
+            "ramp": ["black", "stone", "bone"]
+          }
+        ]
+      }
+    },
+    {
+      "planet": {
+        "at": [0, -0.27],
+        "r": 0.19,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.4,
+            "crust": "pow(1 - smoothstep(0, 0.25, crack(x*3.5, y*3.5, z*3.5)), 2)",
+            "glow": "pow(1 - smoothstep(0, 0.25, crack(x*3.5, y*3.5, z*3.5)), 2)",
+            "ramp": ["black", "coal", "white"]
+          }
+        ]
+      }
+    },
+    {
+      "swarm": {
+        "n": 4,
+        "form": "diamond",
+        "x": "0.62*cos(tau*(0.125 + i/4))",
+        "y": "0.29*sin(tau*(0.125 + i/4))",
+        "r": 0.035,
+        "wide": 0.62,
+        "ramp": ["ink"],
+        "glow": 1.2
+      }
+    }
+  ],
+  "rocket": { "path": [[0.05, 0.02], [0.16, 0.02], [0.28, 0.07]], "size": 0.045}
+}

@@ -1,0 +1,28 @@
+{
+  "post": "git-fixup",
+  "thesis": "A late fix does not have to sit on top of history: git can carry it back down and seal it into the old commit it belongs to.",
+  "metaphor": "A planet whose strata are commits, newest on top. One block is missing from an old layer, and the piece that fits the hole is falling back from above to close it.",
+  "seed": 4,
+  "let": {
+    "hole": "lat > -0.576 && lat < -0.052 && lon > -0.1 && lon < 0.75",
+    "layer": "(lat/pi + 0.5)*6 + 0.1",
+    "sediment": "0.16*(fbm(x*3, lat*26, z*3, 4) - 0.5)"
+  },
+  "light": [-0.5, 0.6, 0.7],
+  "layers": [
+    { "shape": { "inside": "0.43 - hypot(x + 0.16, y + 0.02)", "ramp": ["haze", "smoke"], "tone": "0.25 - y*0.6", "alpha": 0.6 } },
+    { "planet": {
+      "at": [-0.16, -0.04], "r": 0.37, "roll": -14, "tip": 8,
+      "shells": [
+        { "relief": 0.35, "solid": "!(hole)",
+          "crust": "choose(floor(layer), 0.3, 0.45, 0.95, 0.2, 0.6, 0.1, 0.4) + sediment - 0.15*(fract(layer) < 0.06)",
+          "ramp": ["black", "stone", "bone"] },
+        { "r": 0.8, "glow": 0.9, "crust": "0.5*fbm(x*5, y*5, z*5, 4)", "ramp": ["black", "coal"] }
+      ] } },
+    { "swarm": { "n": 15, "x": "0.44*(1-t)*(1-t) + 0.96*t*(1-t) + 0.13*t*t", "y": "0.07*(1-t)*(1-t) - 0.36*t*(1-t) - 0.14*t*t", "r": "0.007 - 0.003*t", "ramp": ["ink"] } },
+    { "planet": {
+      "at": [0.3, 0.3], "r": 0.37, "roll": 6, "tip": 8,
+      "shells": [ { "relief": 0.35, "solid": "hole", "crust": "1 + sediment", "glow": 0.75, "ramp": ["black", "stone", "bone"] } ] } }
+  ],
+  "rocket": { "path": [[-0.5, 0.1], [-0.72, 0.16], [-0.74, 0.34]], "size": 0.045 }
+}

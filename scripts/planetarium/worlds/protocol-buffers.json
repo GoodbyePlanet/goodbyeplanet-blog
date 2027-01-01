@@ -1,0 +1,43 @@
+{
+  "post": "protocol-buffers",
+  "thesis": "The same message takes 51 bytes as JSON and 12 as Protocol Buffers, because binary with a schema leaves out everything that is not data.",
+  "metaphor": "A balance on top of a planet stands level. On one side float fifty-one hollow bubbles, on the other sit twelve solid stones. They carry the same message.",
+  "seed": 41,
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "planet": {
+        "at": [0, -0.68],
+        "r": 0.44,
+        "halo": { "ink": "smoke", "size": 0.15, "strength": 0.6},
+        "shells": [{"relief": 0.4, "crust": "0.1 + 0.6*fbm(x*3, y*3, z*3, 5)", "ramp": ["black", "coal", "stone"]}]
+      }
+    },
+    { "shape": { "inside": "0.006 - segment(x, y, -0.72, -0.19, 0.66, -0.19)", "ramp": ["ink"] } },
+    { "shape": { "inside": "0.05 - abs(x) - (y + 0.245) * (y > -0.245) - 9*(y > -0.19 || y < -0.26)", "ramp": ["ink"] } },
+    {
+      "swarm": {
+        "n": 51,
+        "at": [-0.42, 0.13],
+        "form": "hoop",
+        "x": "0.275*sqrt((i + 0.5)/51)*cos(i*2.399963)",
+        "y": "0.275*sqrt((i + 0.5)/51)*sin(i*2.399963)",
+        "r": 0.026,
+        "ramp": ["ink"]
+      }
+    },
+    {
+      "swarm": {
+        "n": 12,
+        "at": [0.42, -0.085],
+        "form": "ball",
+        "x": "0.082*sqrt((i + 0.5)/12)*cos(i*2.399963)",
+        "y": "0.082*sqrt((i + 0.5)/12)*sin(i*2.399963)",
+        "r": 0.024,
+        "ramp": ["stone", "ash"],
+        "tone": "h"
+      }
+    }
+  ],
+  "rocket": { "path": [[0.48, 0.04], [0.6, 0.1], [0.72, 0.34]], "size": 0.045}
+}

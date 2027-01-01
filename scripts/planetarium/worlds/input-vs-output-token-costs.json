@@ -1,0 +1,59 @@
+{
+  "post": "input-vs-output-token-costs",
+  "thesis": "Reading takes the whole prompt past the weights in one pass, while writing needs a full pass for every single token, which is why output costs about five times more.",
+  "metaphor": "The same heavy planet twice. On the left forty tokens share one trip around it. On the right five tokens need five trips, one each.",
+  "seed": 89,
+  "sky": { "stars": 90},
+  "layers": [
+    { "shape": { "at": [-0.46, 0], "inside": "0.002 - abs(hypot(x, y) - 0.29)", "ramp": ["ink"], "alpha": 1} },
+    {
+      "planet": {
+        "at": [-0.46, 0],
+        "r": 0.13,
+        "roll": 12,
+        "halo": { "ink": "smoke", "size": 0.3, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.4,
+            "crust": "fbm(x*1.6, lat*5, z*1.6, 5)*1.5 - 0.2",
+            "ramp": ["black", "coal", "stone", "bone"]
+          }
+        ]
+      }
+    },
+    {
+      "swarm": { "n": 40, "at": [-0.46, 0], "x": "0.29*cos(i/40*tau)", "y": "0.29*sin(i/40*tau)", "r": 0.014, "ramp": ["ink"] }
+    },
+    { "shape": { "at": [0.37, 0], "inside": "0.002 - abs(hypot(x, y) - 0.19)", "ramp": ["ink"], "alpha": 1} },
+    { "shape": { "at": [0.37, 0], "inside": "0.002 - abs(hypot(x, y) - 0.25)", "ramp": ["ink"], "alpha": 1} },
+    { "shape": { "at": [0.37, 0], "inside": "0.002 - abs(hypot(x, y) - 0.31)", "ramp": ["ink"], "alpha": 1} },
+    { "shape": { "at": [0.37, 0], "inside": "0.002 - abs(hypot(x, y) - 0.37)", "ramp": ["ink"], "alpha": 1} },
+    { "shape": { "at": [0.37, 0], "inside": "0.002 - abs(hypot(x, y) - 0.43)", "ramp": ["ink"], "alpha": 1} },
+    {
+      "planet": {
+        "at": [0.37, 0],
+        "r": 0.13,
+        "roll": 12,
+        "halo": { "ink": "smoke", "size": 0.3, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.4,
+            "crust": "fbm(x*1.6, lat*5, z*1.6, 5)*1.5 - 0.2",
+            "ramp": ["black", "coal", "stone", "bone"]
+          }
+        ]
+      }
+    },
+    {
+      "swarm": {
+        "n": 5,
+        "at": [0.37, 0],
+        "x": "(0.19 + 0.06*i)*cos(2.5 - 1.15*i)",
+        "y": "(0.19 + 0.06*i)*sin(2.5 - 1.15*i)",
+        "r": 0.02,
+        "ramp": ["ink"]
+      }
+    }
+  ],
+  "rocket": { "path": [[-0.3, -0.3], [-0.16, -0.38], [0.0, -0.4]], "size": 0.045}
+}

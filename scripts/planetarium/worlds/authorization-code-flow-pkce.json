@@ -1,0 +1,41 @@
+{
+  "post": "authorization-code-flow-pkce",
+  "thesis": "A public client cannot keep a secret, so it first shows the hash of a one-time value and later proves itself with the value it came from.",
+  "metaphor": "One world broken along a jagged line. The left half is the original, the right half is what hashing made of it, all scrambled. They look nothing alike, yet only these two edges fit together.",
+  "seed": 53,
+  "let": { "edge": "0.34*(noise(y*4, z*2, 1) - 0.5) + 0.16*(noise(y*13, z*4, 7) - 0.5)" },
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "planet": {
+        "at": [-0.11, 0.015],
+        "r": 0.39,
+        "roll": 5,
+        "shells": [
+          {
+            "relief": 0.35,
+            "solid": "x < edge",
+            "crust": "0.5 + 0.42*sin(lat*15 + 2.5*fbm(x*2, y*2, z*2, 4))",
+            "ramp": ["coal", "stone", "ash", "bone"]
+          }
+        ]
+      }
+    },
+    {
+      "planet": {
+        "at": [0.11, -0.015],
+        "r": 0.39,
+        "roll": 5,
+        "shells": [
+          {
+            "relief": 0.3,
+            "solid": "x > edge",
+            "crust": "pick(rand(floor(lat*9), floor(lon*9)) > 0.5, 0.75, 0.1) + 0.15*rand(floor(lat*9), floor(lon*9) + 70)",
+            "ramp": ["black", "coal", "stone", "bone"]
+          }
+        ]
+      }
+    }
+  ],
+  "rocket": { "path": [[0.45, 0.14], [0.62, 0.18], [0.76, 0.37]], "size": 0.045}
+}

@@ -1,0 +1,53 @@
+{
+  "post": "llm-parameters",
+  "thesis": "Temperature changes how big the chance of each next word is, and top-p draws a line after which no word can be picked at all.",
+  "metaphor": "Five worlds, each as large as its chance of being the next word. Dotted circles show the size a higher temperature would give them. Past the line only empty outlines are left, which can never be picked.",
+  "seed": 67,
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "planet": {
+        "at": [-0.59, 0],
+        "r": 0.24,
+        "roll": 25,
+        "halo": { "ink": "smoke", "size": 0.15, "strength": 0.5},
+        "shells": [{"relief": 0.35, "crust": "fbm(x*2.5, lat*5, z*2.5, 5)*1.4 - 0.2", "ramp": ["black", "coal", "stone"]}]
+      }
+    },
+    {
+      "planet": {
+        "at": [-0.12, 0],
+        "r": 0.196,
+        "roll": 50,
+        "halo": { "ink": "smoke", "size": 0.15, "strength": 0.5},
+        "shells": [{"relief": 0.35, "crust": "fbm(x*3.5, lat*5, z*3.5, 5)*1.4 - 0.2", "ramp": ["black", "stone", "ash"]}]
+      }
+    },
+    {
+      "planet": {
+        "at": [0.25, 0],
+        "r": 0.139,
+        "roll": 75,
+        "halo": { "ink": "smoke", "size": 0.15, "strength": 0.5},
+        "shells": [{"relief": 0.35, "crust": "fbm(x*4.5, lat*5, z*4.5, 5)*1.4 - 0.2", "ramp": ["coal", "ash", "bone"]}]
+      }
+    },
+    {
+      "swarm": { "n": 41, "at": [-0.59, 0], "x": "0.179*cos(t*tau)", "y": "0.179*sin(t*tau)", "r": 0.0045, "ramp": ["white"] }
+    },
+    {
+      "swarm": { "n": 39, "at": [-0.12, 0], "x": "0.168*cos(t*tau)", "y": "0.168*sin(t*tau)", "r": 0.0045, "ramp": ["white"] }
+    },
+    {
+      "swarm": { "n": 36, "at": [0.25, 0], "x": "0.155*cos(t*tau)", "y": "0.155*sin(t*tau)", "r": 0.0045, "ramp": ["ink"] }
+    },
+    {
+      "swarm": { "n": 26, "at": [0.62, 0], "x": "0.113*cos(t*tau)", "y": "0.113*sin(t*tau)", "r": 0.0045, "ramp": ["ink"] }
+    },
+    { "swarm": { "n": 25, "form": "box", "x": 0.445, "y": "0.4 - 0.8*t", "r": 0.011, "wide": 0.45, "ramp": ["ink"] } },
+    {
+      "swarm": { "n": 2, "form": "hoop", "x": "pick(i == 0, 0.62, 0.8)", "r": "pick(i == 0, 0.027, 0.012)", "ramp": ["ink"] }
+    }
+  ],
+  "rocket": { "path": [[0.3, 0.17], [0.33, 0.28], [0.36, 0.4]], "size": 0.04}
+}

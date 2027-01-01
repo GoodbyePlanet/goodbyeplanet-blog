@@ -1,0 +1,76 @@
+{
+  "post": "rag",
+  "thesis": "A model only knows what it was trained on, so before answering it looks up the few pieces of your own documents that are closest to the question.",
+  "metaphor": "A planet inside a wide belt of loose blocks, far too many to take in. It shines a light on one narrow part of the belt, and only the blocks found there are pulled in.",
+  "seed": 71,
+  "let": {
+    "around": "i*2.399963",
+    "reach": "0.52 + 0.27*rand(i, 1)",
+    "found": "sin(around) < 0 && cone > 0 && h > 0.84",
+    "cone": "pick(x > 0.05, 0.1*x + 0.012 - abs(y + 0.36*x), -1)"
+  },
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "planet": {
+        "at": [0, 0.02],
+        "r": 0.2,
+        "halo": { "ink": "smoke", "size": 0.3, "strength": 0.6},
+        "shells": [{"relief": 0.4, "crust": "0.1 + 0.6*fbm(x*2.5, y*2.5, z*2.5, 5)", "ramp": ["black", "coal", "stone", "ash"]}]
+      }
+    },
+    {
+      "shape": {
+        "at": [0, 0.02],
+        "roll": -8,
+        "behind": true,
+        "inside": "cone",
+        "alpha": "0.75*smoothstep(0.0, 0.03, d)*(1 - smoothstep(0.6, 0.8, x))",
+        "tone": "hypot(x, y)*1.2",
+        "ramp": ["ink", "smoke", "haze"]
+      }
+    },
+    {
+      "swarm": {
+        "n": 900,
+        "at": [0, 0.02],
+        "roll": -8,
+        "form": "box",
+        "x": "reach*cos(around)",
+        "y": "reach*0.34*sin(around)",
+        "z": "-sin(around)",
+        "r": "(0.0045 + 0.009*h*h)*(1 - 0.35*sin(around))*(1 - found)",
+        "spin": "h*6",
+        "tone": "rand(i, 3)",
+        "ramp": ["stone", "ash"]
+      }
+    },
+    {
+      "swarm": {
+        "n": 900,
+        "at": [0, 0.02],
+        "roll": -8,
+        "form": "box",
+        "x": "reach*cos(around)",
+        "y": "reach*0.34*sin(around)",
+        "r": "0.024*found",
+        "spin": "h*6",
+        "ramp": ["ink"]
+      }
+    },
+    {
+      "swarm": {
+        "n": 4,
+        "at": [0, 0.02],
+        "roll": -8,
+        "form": "box",
+        "x": "0.235 + 0.07*i",
+        "y": "-0.085 - 0.025*i",
+        "r": "0.011 + 0.002*i",
+        "spin": "i*0.7",
+        "ramp": ["ink"]
+      }
+    }
+  ],
+  "rocket": { "path": [[-0.1, 0.24], [0.1, 0.38], [0.42, 0.38]], "size": 0.045}
+}

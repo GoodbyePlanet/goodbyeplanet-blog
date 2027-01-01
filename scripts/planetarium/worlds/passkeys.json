@@ -1,0 +1,29 @@
+{
+  "post": "passkeys",
+  "thesis": "With a passkey the private key never leaves your device; the server only gets a public half and a proof that you hold the other one.",
+  "metaphor": "A planet with a fingerprint for a surface. The small moon beside it is all the server ever receives: a few plain rings, and nothing that could bring the print back.",
+  "seed": 73,
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "planet": {
+        "at": [-0.18, 0],
+        "r": 0.43,
+        "roll": -12,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.12,
+            "crust": "smoothstep(-0.25, 0.35, sin(52*(hypot(x*1.25, (y + 0.08)*0.8) + 0.16*fbm(x*1.7, y*1.7, 1, 3) + 0.05*y*abs(x))))",
+            "ramp": ["black", "coal", "bone", "white"]
+          }
+        ]
+      }
+    },
+    { "swarm": { "n": 14, "x": "0.3 + 0.19*t", "y": "-0.09 - 0.04*t", "r": 0.0055, "ramp": ["ink"] } },
+    { "shape": { "at": [0.61, -0.155], "inside": "0.0035 - abs(hypot(x, y) - 0.035)", "ramp": ["ink"], "alpha": 1} },
+    { "shape": { "at": [0.61, -0.155], "inside": "0.0035 - abs(hypot(x, y) - 0.065)", "ramp": ["ink"], "alpha": 1} },
+    { "shape": { "at": [0.61, -0.155], "inside": "0.0035 - abs(hypot(x, y) - 0.095)", "ramp": ["ink"], "alpha": 1} }
+  ],
+  "rocket": { "path": [[0.3, 0.2], [0.52, 0.2], [0.74, 0.37]], "size": 0.045}
+}
