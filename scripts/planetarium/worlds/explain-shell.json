@@ -1,0 +1,90 @@
+{
+  "post": "explain-shell",
+  "thesis": "A cryptic command stops being scary once it is taken apart and every argument is explained on its own.",
+  "metaphor": "One planet pulled apart into five slices. Each turns out to be made of something different, and each has its own pointer, like the parts in a manual.",
+  "seed": 8,
+  "sky": { "stars": 60},
+  "layers": [
+    {
+      "swarm": {
+        "n": 10,
+        "x": "choose(mod(i, 5), -0.6, -0.3, 0, 0.3, 0.6)",
+        "y": "pick(mod(mod(i, 5), 2) == 0, 1, -1)*pick(i < 5, 0.42, 0.1)",
+        "r": "pick(i < 5, 0.02, 0)",
+        "ramp": ["ink"],
+        "link": { "to": "pick(i < 5, i + 5, -1)", "width": 0.005, "ink": "ink" }
+      }
+    },
+    {
+      "planet": {
+        "at": [-0.34, 0],
+        "r": 0.33,
+        "shells": [
+          {
+            "relief": 0.2,
+            "solid": "x > -1 && x < -0.58",
+            "crust": "0.25 + 0.5*(fract(y*9) < 0.5)",
+            "ramp": ["black", "ash"]
+          }
+        ]
+      }
+    },
+    {
+      "planet": {
+        "at": [-0.17, 0],
+        "r": 0.33,
+        "shells": [
+          {
+            "relief": 0.2,
+            "solid": "x > -0.58 && x < -0.2",
+            "crust": "0.85 - 0.5*fbm(x*5, y*5, z*5, 4)",
+            "ramp": ["stone", "bone"]
+          }
+        ]
+      }
+    },
+    {
+      "planet": {
+        "at": [0, 0],
+        "r": 0.33,
+        "shells": [
+          {
+            "relief": 0.2,
+            "solid": "x > -0.2 && x < 0.2",
+            "crust": "0.1 + 0.8*(crack(x*5, y*5, z*5) < 0.1)",
+            "ramp": ["black", "white"]
+          }
+        ]
+      }
+    },
+    {
+      "planet": {
+        "at": [0.17, 0],
+        "r": 0.33,
+        "shells": [
+          {
+            "relief": 0.2,
+            "solid": "x > 0.2 && x < 0.58",
+            "crust": "0.5 + 0.4*(fract(lat*7) < 0.15 || fract(lon*7) < 0.15)",
+            "ramp": ["coal", "bone"]
+          }
+        ]
+      }
+    },
+    {
+      "planet": {
+        "at": [0.34, 0],
+        "r": 0.33,
+        "shells": [
+          {
+            "relief": 0.2,
+            "solid": "x > 0.58 && x < 1",
+            "crust": "0.2 + 0.35*fbm(x*2, y*12, z*2, 4)",
+            "ramp": ["black", "stone"]
+          }
+        ]
+      }
+    }
+  ],
+  "rocket": { "path": [[0.62, -0.12], [0.74, -0.3], [0.79, -0.4]], "size": 0.045}
+}

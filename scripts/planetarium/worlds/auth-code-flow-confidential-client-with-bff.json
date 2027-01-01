@@ -1,0 +1,45 @@
+{
+  "post": "auth-code-flow-confidential-client-with-bff",
+  "thesis": "The browser only carries a code that is useless by itself; a backend hidden behind it holds the secret and does the talking to the authorization server.",
+  "metaphor": "An eclipse. The dark world in front is the one everybody sees, and the bright one behind it stays covered. Only the hidden one has a line to the distant server.",
+  "seed": 47,
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "swarm": {
+        "n": 2,
+        "x": "pick(i == 0, 0.1, 0.68)",
+        "y": "pick(i == 0, 0.06, 0.2)",
+        "r": 0,
+        "ramp": ["ink"],
+        "link": { "width": 0.007, "ink": "ink" }
+      }
+    },
+    {
+      "planet": {
+        "at": [0.07, 0.05],
+        "r": 0.335,
+        "halo": { "ink": "ink", "size": 0.45, "strength": 0.75},
+        "shells": [{"crust": "0.55 + 1.5*(fbm(x*3, y*3, z*3, 5) - 0.5)", "glow": 0.6, "ramp": ["stone", "ash", "bone", "bone"]}]
+      }
+    },
+    {
+      "planet": {
+        "at": [-0.05, -0.02],
+        "r": 0.335,
+        "shells": [{"relief": 0.3, "crust": "0.05 + 0.5*fbm(x*2.5, y*2.5, z*2.5, 5)", "ramp": ["black", "coal", "coal"]}]
+      }
+    },
+    {
+      "planet": {
+        "at": [0.68, 0.2],
+        "r": 0.085,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [{"relief": 0.3, "crust": "0.3 + 0.6*(fract(lat*3) < 0.4)", "ramp": ["black", "stone", "bone"]}]
+      }
+    },
+    { "swarm": { "n": 12, "x": "-0.74 + 0.33*t", "y": "-0.17 + 0.06*t", "r": 0.005, "ramp": ["ink"] } },
+    { "swarm": { "n": 1, "form": "ball", "x": -0.77, "y": -0.175, "r": 0.03, "ramp": ["stone"] } }
+  ],
+  "rocket": { "path": [[0.3, -0.24], [0.5, -0.34], [0.74, -0.26]], "size": 0.045}
+}

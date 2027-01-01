@@ -14,7 +14,7 @@
     <img src="{{ .RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async">
   {{- else -}}
     {{- if ne .MediaType.SubType "webp" -}}
-      {{- errorf "%s: %q is not a WebP master. Run: uv run scripts/optimize-images.py" $.page.File.Path $src -}}
+      {{- errorf "%s: %q is not a WebP master. Convert it first, see Images in README.md" $.page.File.Path $src -}}
     {{- end -}}
     {{- $set := slice -}}
     {{- range slice 800 1200 1920 -}}

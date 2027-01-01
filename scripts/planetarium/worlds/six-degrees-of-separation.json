@@ -1,0 +1,24 @@
+{
+  "post": "six-degrees-of-separation",
+  "thesis": "Anyone on Earth is at most six acquaintances away, which makes a distant target reachable to a friend or to an attacker.",
+  "metaphor": "You are the large world in front. Six hops through a crowd of strangers, each one a smaller outline further off, lead to the single solid dot at the far end.",
+  "seed": 9,
+  "light": [-0.6, 0.55, 0.6],
+  "layers": [
+    { "swarm": {
+      "n": 420, "x": "(rand(i, 1) - 0.5)*1.85", "y": "(rand(i, 2) - 0.5)*1.05", "r": "0.002 + 0.007*pow(h, 3)", "alpha": 0.6,
+      "ramp": ["smoke"], "link": { "to": "i - 1 - floor(rand(i, 3)*30)", "width": 0.0011, "ink": "smoke", "alpha": 0.4 } } },
+    { "planet": { "at": [-0.55, -0.2], "r": 0.29, "roll": 20,
+      "shells": [ { "relief": 0.5, "crust": "0.35*fbm(x*2.2, y*2.2, z*2.2, 6) + 0.6*smoothstep(0.47, 0.53, fbm(x*2.2, y*2.2, z*2.2, 6))", "ramp": ["black", "coal", "stone", "bone", "white"] } ] } },
+    { "swarm": {
+      "n": 7,
+      "x": "-0.37 + 1.13*pow(t, 0.8)", "y": "-0.02 + 0.36*t + 0.12*sin(i*2.5)*(1 - 0.5*t)*(i > 0)",
+      "r": "choose(i, 0.012, 0.05, 0.039, 0.031, 0.025, 0.02, 0.026)", "glow": "pick(i == 6, 3, 0)", "ramp": ["ink"],
+      "link": { "to": "i - 1", "width": 0.007, "ink": "ink" } } },
+    { "swarm": {
+      "n": 7,
+      "x": "-0.37 + 1.13*pow(t, 0.8)", "y": "-0.02 + 0.36*t + 0.12*sin(i*2.5)*(1 - 0.5*t)*(i > 0)",
+      "r": "choose(i, 0, 0.041, 0.031, 0.024, 0.018, 0.013, 0)", "ramp": ["paper"] } }
+  ],
+  "rocket": { "path": [[-0.3, -0.25], [0.1, -0.36], [0.42, -0.2]], "size": 0.045 }
+}

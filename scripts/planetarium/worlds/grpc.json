@@ -1,0 +1,81 @@
+{
+  "post": "grpc",
+  "thesis": "gRPC lets services in different languages call each other over the network as if the function were right there on the same machine.",
+  "metaphor": "Three worlds that have nothing in common on the surface, one for each language, joined by two bridges. A solid line carries each call over, and a dotted one brings the answer back.",
+  "seed": 43,
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "swarm": {
+        "n": 40,
+        "x": "mix(-0.56, 0, t)",
+        "y": "mix(0.02, 0.02, t) + 0.17*sin(pi*t)",
+        "r": 0,
+        "ramp": ["ink"],
+        "link": { "width": 0.006, "ink": "ink" }
+      }
+    },
+    {
+      "swarm": { "n": 40, "x": "mix(-0.56, 0, t)", "y": "mix(0.02, 0.02, t) + -0.19*sin(pi*t)", "r": 0.006, "ramp": ["ink"] }
+    },
+    {
+      "swarm": {
+        "n": 40,
+        "x": "mix(0, 0.56, t)",
+        "y": "mix(0.02, 0.02, t) + 0.17*sin(pi*t)",
+        "r": 0,
+        "ramp": ["ink"],
+        "link": { "width": 0.006, "ink": "ink" }
+      }
+    },
+    {
+      "swarm": { "n": 40, "x": "mix(0, 0.56, t)", "y": "mix(0.02, 0.02, t) + -0.19*sin(pi*t)", "r": 0.006, "ramp": ["ink"] }
+    },
+    {
+      "planet": {
+        "at": [-0.56, 0.02],
+        "r": 0.19,
+        "roll": -15,
+        "tip": 15,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.25,
+            "crust": "0.25 + 0.65*(fract(lat*4) < 0.13 || fract(lon*4) < 0.13)",
+            "ramp": ["black", "stone", "bone"]
+          }
+        ]
+      }
+    },
+    {
+      "planet": {
+        "at": [0, 0.02],
+        "r": 0.22,
+        "roll": 12,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.35,
+            "crust": "0.5 + 0.45*sin(lat*16 + 3*fbm(x*2, y*2, z*2, 4))",
+            "ramp": ["black", "coal", "ash", "bone"]
+          }
+        ]
+      }
+    },
+    {
+      "planet": {
+        "at": [0.56, 0.02],
+        "r": 0.19,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.4,
+            "crust": "smoothstep(0, 0.25, crack(x*3.4, y*3.4, z*3.4))*(0.55 + 0.45*cellid(x*3.4, y*3.4, z*3.4))",
+            "ramp": ["black", "stone", "bone"]
+          }
+        ]
+      }
+    }
+  ],
+  "rocket": { "path": [[0.6, 0.24], [0.68, 0.34], [0.8, 0.41]], "size": 0.045}
+}

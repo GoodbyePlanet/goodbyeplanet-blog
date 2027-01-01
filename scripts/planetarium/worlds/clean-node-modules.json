@@ -1,0 +1,47 @@
+{
+  "post": "clean-node-modules",
+  "thesis": "Forgotten projects keep huge node_modules folders on your disk, and one command sweeps that dead weight away.",
+  "metaphor": "A small project buried under a shell of thousands of crates. The shell is coming off, crate by crate, and the little world that was inside all along comes free.",
+  "seed": 5,
+  "let": { "row": "floor(lat*8)", "column": "floor(lon*8)/8" },
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "planet": {
+        "at": [-0.16, 0],
+        "r": 0.41,
+        "roll": -8,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.3,
+            "solid": "column + 1.1*(rand(row, column*8) - 0.5) < 0.05",
+            "crust": "0.15 + 0.5*rand(row, column*8 + 50) + 0.25*fbm(x*9, y*9, z*9, 3) - 0.5*(fract(lat*8) < 0.07 || fract(lon*8) < 0.07)",
+            "ramp": ["black", "coal", "stone", "ash"]
+          },
+          {
+            "r": 0.42,
+            "relief": 0.4,
+            "crust": "0.55 + 2.2*(fbm(x*2.5, y*2.5, z*2.5, 5) - 0.5)",
+            "glow": 0.4,
+            "ramp": ["coal", "ash", "white", "white"]
+          }
+        ]
+      }
+    },
+    {
+      "swarm": {
+        "n": 150,
+        "form": "box",
+        "x": "-0.02 + 0.86*pow(t, 0.8)",
+        "y": "(rand(i, 1) - 0.5)*(0.72 - 0.25*t) + 0.06*t",
+        "r": "0.021*(1 - 0.85*t)*(0.6 + 0.6*h)",
+        "wide": "0.8 + 0.5*rand(i, 2)",
+        "spin": "h*6*t",
+        "tone": "rand(i, 3)",
+        "ramp": ["coal", "stone", "ash"]
+      }
+    }
+  ],
+  "rocket": { "path": [[0.06, -0.02], [0.4, -0.12], [0.72, 0.3]], "size": 0.045}
+}

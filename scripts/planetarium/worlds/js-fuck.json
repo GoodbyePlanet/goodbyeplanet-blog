@@ -1,0 +1,36 @@
+{
+  "post": "js-fuck",
+  "thesis": "Six characters are enough to write any JavaScript program, however absurd the result looks.",
+  "metaphor": "Six simple signs hang in a column on the left. The whole planet next to them is carved from those six and nothing else.",
+  "seed": 6,
+  "let": {
+    "glyph(k, u, v)": "choose(k, abs(max(abs(u), abs(v)) - 0.27) < 0.08, min(abs(u), abs(v)) < 0.08 && max(abs(u), abs(v)) < 0.37, abs(hypot(u, v) - 0.27) < 0.08, hypot(u, v) < 0.2, abs(u) < 0.09 && abs(v) < 0.37, abs(u - v) < 0.12 && hypot(u, v) < 0.42)"
+  },
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "planet": {
+        "at": [0.14, 0],
+        "r": 0.42,
+        "roll": -12,
+        "tip": 14,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.12,
+            "crust": "0.06 + 0.9*glyph(floor(rand(floor(lat*6.5), floor(lon*6.5))*5.999), fract(lon*6.5) - 0.5, fract(lat*6.5) - 0.5)",
+            "ramp": ["black", "stone", "white"]
+          }
+        ]
+      }
+    },
+    {
+      "shape": {
+        "at": [-0.68, 0],
+        "inside": "glyph(2.5 - round(y/0.15 - 0.5) - 0.5, x/0.13, (y - 0.15*(round(y/0.15 - 0.5) + 0.5))/0.13) - (abs(x) > 0.07 || abs(y) > 0.45)",
+        "ramp": ["ink"]
+      }
+    }
+  ],
+  "rocket": { "path": [[0.5, 0.2], [0.66, 0.24], [0.78, 0.4]], "size": 0.045}
+}

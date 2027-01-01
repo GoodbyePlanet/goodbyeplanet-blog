@@ -1,0 +1,97 @@
+{
+  "post": "contextual-retrieval",
+  "thesis": "A chunk cut out of a document no longer knows what it is about, unless you give it a short note on where it came from before storing it.",
+  "metaphor": "On the left, loose fragments that could be from anywhere. On the right, the same kind of fragment carries the outline of its whole world with it, so you can see exactly where it belongs.",
+  "seed": 61,
+  "let": { "turn": "(mod(i, 80)/79 - 0.5)*tau", "ring": "(floor(i/80) - 2.5)*pi/6" },
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "planet": {
+        "at": [-0.66, 0.06],
+        "r": 0.26,
+        "roll": -35,
+        "shells": [
+          {
+            "relief": 0.4,
+            "solid": "lon > -0.25 && lon < 0.62 && lat > 0.05 && lat < 0.75",
+            "crust": "0.45 + 1.5*(fbm(x*3, y*3, z*3, 5) - 0.5) + 0.3*(fract(lat*5) < 0.2)",
+            "ramp": ["black", "stone", "ash"]
+          }
+        ]
+      }
+    },
+    {
+      "planet": {
+        "at": [-0.5, -0.28],
+        "r": 0.24,
+        "roll": 70,
+        "shells": [
+          {
+            "relief": 0.4,
+            "solid": "lon > -0.25 && lon < 0.62 && lat > 0.05 && lat < 0.75",
+            "crust": "0.45 + 1.5*(fbm(x*3, y*3, z*3, 5) - 0.5) + 0.3*(fract(lat*5) < 0.2)",
+            "ramp": ["black", "stone", "ash"]
+          }
+        ]
+      }
+    },
+    {
+      "planet": {
+        "at": [-0.38, 0.02],
+        "r": 0.2,
+        "roll": 160,
+        "shells": [
+          {
+            "relief": 0.4,
+            "solid": "lon > -0.25 && lon < 0.62 && lat > 0.05 && lat < 0.75",
+            "crust": "0.45 + 1.5*(fbm(x*3, y*3, z*3, 5) - 0.5) + 0.3*(fract(lat*5) < 0.2)",
+            "ramp": ["black", "stone", "ash"]
+          }
+        ]
+      }
+    },
+    {
+      "swarm": {
+        "n": 480,
+        "at": [0.28, 0],
+        "x": "0.4*cos(ring)*sin(turn)",
+        "y": "0.4*sin(ring)",
+        "z": "cos(turn)",
+        "r": 0,
+        "ramp": ["smoke"],
+        "alpha": "z >= -0.05",
+        "link": { "to": "pick(mod(i, 80) == 0, -1, i - 1)", "width": 0.0035, "ink": "smoke" }
+      }
+    },
+    {
+      "swarm": {
+        "n": 480,
+        "at": [0.28, 0],
+        "x": "0.4*cos(turn)*sin(floor(i/80)*pi/6 - pi/2)",
+        "y": "0.4*sin(turn)",
+        "z": "1",
+        "r": 0,
+        "ramp": ["smoke"],
+        "alpha": "abs(turn) < pi/2",
+        "link": { "to": "pick(mod(i, 80) == 0, -1, i - 1)", "width": 0.0035, "ink": "smoke" }
+      }
+    },
+    { "shape": { "at": [0.28, 0], "inside": "0.003 - abs(hypot(x, y) - 0.4)", "ramp": ["ink"], "alpha": 1} },
+    {
+      "planet": {
+        "at": [0.28, 0],
+        "r": 0.4,
+        "shells": [
+          {
+            "relief": 0.4,
+            "solid": "lon > -0.25 && lon < 0.62 && lat > 0.05 && lat < 0.75",
+            "crust": "0.45 + 1.5*(fbm(x*3, y*3, z*3, 5) - 0.5) + 0.3*(fract(lat*5) < 0.2)",
+            "ramp": ["black", "stone", "bone"]
+          }
+        ]
+      }
+    }
+  ],
+  "rocket": { "path": [[0.5, 0.3], [0.64, 0.36], [0.8, 0.4]], "size": 0.045}
+}

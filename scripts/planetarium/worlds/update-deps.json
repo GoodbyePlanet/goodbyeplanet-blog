@@ -1,0 +1,129 @@
+{
+  "post": "update-deps",
+  "thesis": "Chain a few small commands and only the packages you care about come out the other end, already updated.",
+  "metaphor": "A cloud of old stones flies through three gates, one per pipe. Fewer come out of each, and the ones that make it arrive in line, bright and new, at the world that needs them.",
+  "seed": 19,
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "ring": {
+        "at": [-0.42, 0],
+        "inner": 0.2,
+        "outer": 0.225,
+        "tilt": 72,
+        "roll": 90,
+        "tone": 0.5,
+        "alpha": "a > 0",
+        "ramp": ["ink"]
+      }
+    },
+    {
+      "ring": {
+        "at": [-0.12, 0],
+        "inner": 0.2,
+        "outer": 0.225,
+        "tilt": 72,
+        "roll": 90,
+        "tone": 0.5,
+        "alpha": "a > 0",
+        "ramp": ["ink"]
+      }
+    },
+    {
+      "ring": {
+        "at": [0.18, 0],
+        "inner": 0.2,
+        "outer": 0.225,
+        "tilt": 72,
+        "roll": 90,
+        "tone": 0.5,
+        "alpha": "a > 0",
+        "ramp": ["ink"]
+      }
+    },
+    {
+      "swarm": {
+        "n": 150,
+        "form": "ball",
+        "x": "-0.82 + 0.39*t",
+        "y": "(rand(i, 1) - 0.5)*(0.62 - 0.38*t)",
+        "r": "0.007 + 0.011*h",
+        "tone": "rand(i, 2)",
+        "ramp": ["coal", "stone", "ash"]
+      }
+    },
+    {
+      "swarm": {
+        "n": 34,
+        "form": "ball",
+        "x": "-0.38 + 0.22*t",
+        "y": "(rand(i, 3) - 0.5)*0.25",
+        "r": "0.008 + 0.009*h",
+        "tone": "rand(i, 2)",
+        "ramp": ["coal", "stone", "ash"]
+      }
+    },
+    {
+      "swarm": {
+        "n": 12,
+        "form": "ball",
+        "x": "-0.07 + 0.2*t",
+        "y": "(rand(i, 4) - 0.5)*0.17",
+        "r": "0.011 + 0.007*h",
+        "ramp": ["stone", "ash"]
+      }
+    },
+    { "swarm": { "n": 4, "x": "0.27 + 0.065*i", "r": 0.018, "ramp": ["ink"] } },
+    {
+      "ring": {
+        "at": [-0.42, 0],
+        "inner": 0.2,
+        "outer": 0.225,
+        "tilt": 72,
+        "roll": 90,
+        "tone": 0.5,
+        "alpha": "a < 0",
+        "ramp": ["ink"]
+      }
+    },
+    {
+      "ring": {
+        "at": [-0.12, 0],
+        "inner": 0.2,
+        "outer": 0.225,
+        "tilt": 72,
+        "roll": 90,
+        "tone": 0.5,
+        "alpha": "a < 0",
+        "ramp": ["ink"]
+      }
+    },
+    {
+      "ring": {
+        "at": [0.18, 0],
+        "inner": 0.2,
+        "outer": 0.225,
+        "tilt": 72,
+        "roll": 90,
+        "tone": 0.5,
+        "alpha": "a < 0",
+        "ramp": ["ink"]
+      }
+    },
+    {
+      "planet": {
+        "at": [0.66, 0],
+        "r": 0.17,
+        "halo": { "ink": "smoke", "size": 0.3, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.4,
+            "crust": "0.5 + 2*(fbm(x*1.8, lat*5, z*1.8, 5) - 0.5)",
+            "ramp": ["black", "coal", "stone", "ash"]
+          }
+        ]
+      }
+    }
+  ],
+  "rocket": { "path": [[0.72, 0.19], [0.72, 0.3], [0.8, 0.4]], "size": 0.045}
+}

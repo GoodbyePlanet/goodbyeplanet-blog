@@ -1,0 +1,45 @@
+{
+  "post": "rag-reranking",
+  "thesis": "Fast retrieval gathers fifty candidates without knowing the question, so a slower second look has to read each one against it and put the few that really answer in front.",
+  "metaphor": "Fifty stones drift up to a planet in no useful order. Only five are drawn through its narrow canyon, each leaving an empty circle where it used to hang in the crowd, and they come out the other side in single file, best one first.",
+  "seed": 7,
+  "let": {
+    "winner(rank)": "choose(rank, 46, 24, 49, 48, 17)",
+    "stonex(s)": "-0.6 + 0.21*sqrt((s + 0.5)/50)*cos(s*2.399963) + 0.022*(rand(s, 1) - 0.5)",
+    "stoney(s)": "0.25*sqrt((s + 0.5)/50)*sin(s*2.399963) + 0.022*(rand(s, 2) - 0.5)",
+    "podium(rank)": "choose(rank, 0.655, 0.545, 0.46, 0.395, 0.345)",
+    "rank": "floor(i/160)"
+  },
+  "light": [-0.5, 0.6, 0.65],
+  "layers": [
+    { "planet": {
+      "at": [-0.02, -0.03], "r": 0.31, "roll": 13,
+      "shells": [
+        { "relief": 0.35,
+          "solid": "abs(y) > 0.15 + 0.02*(noise(x*7, 0, z*7) - 0.5)",
+          "crust": "fbm(x*1.5, lat*7 + 0.7*fbm(x*2, y*2, z*2, 4), z*1.5, 4)",
+          "ramp": ["black", "coal", "stone", "ash"] },
+        { "r": 0.84, "glow": 0.9,
+          "crust": "0.5 + 2.2*(fbm(x*2.5, y*14, z*2.5, 5) - 0.5) + 0.25*(1 - abs(y)/0.15)",
+          "ramp": ["smoke", "haze", "paper", "paper"] }
+      ] } },
+    { "swarm": {
+      "n": 50, "form": "ball", "at": [-0.02, -0.03], "roll": 13,
+      "x": "stonex(i)", "y": "stoney(i)",
+      "r": "pick(i == 46 || i == 24 || i == 49 || i == 48 || i == 17, 0, 0.009 + 0.008*h)",
+      "tone": "rand(i, 3)", "ramp": ["stone", "ash"] } },
+    { "swarm": {
+      "n": 5, "form": "hoop", "at": [-0.02, -0.03], "roll": 13,
+      "x": "stonex(winner(i))", "y": "stoney(winner(i))", "r": 0.019, "ramp": ["ink"] } },
+    { "swarm": {
+      "n": 800, "at": [-0.02, -0.03], "roll": 13,
+      "x": "mix(stonex(winner(rank)), podium(rank), mod(i, 160)/159)",
+      "y": "mix(stoney(winner(rank)), choose(rank, -0.022, 0.024, 0.012, -0.012, 0)*(1 - smoothstep(-0.05, 0.27, x)), smoothstep(stonex(winner(rank)), -0.27, x))",
+      "r": 0.0012, "ramp": ["ink"],
+      "link": { "to": "pick(mod(i, 160) == 0, -1, i - 1)", "width": 0.005, "ink": "ink" } } },
+    { "swarm": {
+      "n": 5, "form": "ball", "at": [-0.02, -0.03], "roll": 13,
+      "x": "podium(i)", "r": "choose(i, 0.052, 0.04, 0.03, 0.022, 0.016)", "ramp": ["ink"] } }
+  ],
+  "rocket": { "path": [[0.64, 0.17], [0.66, 0.3], [0.78, 0.36]], "size": 0.045 }
+}

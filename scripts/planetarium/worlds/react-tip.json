@@ -1,0 +1,72 @@
+{
+  "post": "react-tip",
+  "thesis": "A component defined inside another is a new component on every render, so React destroys and rebuilds it each time; defined outside, it simply stays.",
+  "metaphor": "A hollow world with a small world inside it that keeps breaking to pieces. The same small world placed outside circles around it, whole and undisturbed.",
+  "seed": 17,
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "swarm": {
+        "n": 420,
+        "at": [-0.14, -0.01],
+        "roll": 14,
+        "x": "0.7*cos(t*tau)",
+        "y": "0.2*sin(t*tau)",
+        "r": 0,
+        "ramp": ["ink"],
+        "link": { "width": 0.0035, "ink": "smoke" },
+        "z": "-sin(t*tau)"
+      }
+    },
+    {
+      "planet": {
+        "at": [-0.14, -0.01],
+        "r": 0.37,
+        "roll": 10,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.4,
+            "solid": "!(hypot(x - 0.12, y - 0.05) < 0.66 + 0.05*(noise(x*7, y*7, 1) - 0.5) && z > 0)",
+            "crust": "0.2 + 0.5*fbm(x*4, y*4, z*4, 5)",
+            "ramp": ["black", "coal", "stone"]
+          }
+        ]
+      }
+    },
+    {
+      "swarm": {
+        "n": 90,
+        "at": [-0.1, 0.01],
+        "form": "diamond",
+        "x": "sqrt(t)*0.2*cos(i*2.399963) + 0.012*rand(i, 1)",
+        "y": "sqrt(t)*0.2*sin(i*2.399963) + 0.012*rand(i, 2)",
+        "r": "0.03*(1 - 0.75*t)*(0.5 + 0.7*h)",
+        "wide": "0.35 + 0.6*rand(i, 3)",
+        "spin": "h*6",
+        "tone": "rand(i, 4)",
+        "ramp": ["ash", "white"]
+      }
+    },
+    {
+      "swarm": {
+        "n": 210,
+        "at": [-0.14, -0.01],
+        "roll": 14,
+        "x": "0.7*cos(pi + t*pi)",
+        "y": "0.2*sin(pi + t*pi)",
+        "r": 0,
+        "ramp": ["ink"],
+        "link": { "width": 0.0035, "ink": "smoke" }
+      }
+    },
+    {
+      "planet": {
+        "at": [0.5, 0.005],
+        "r": 0.1,
+        "shells": [{"relief": 0.4, "crust": "0.35 + 0.6*fbm(x*2.5, y*2.5, z*2.5, 5)", "ramp": ["coal", "ash", "white"]}]
+      }
+    }
+  ],
+  "rocket": { "path": [[0.57, 0.1], [0.64, 0.2], [0.76, 0.33]], "size": 0.045}
+}

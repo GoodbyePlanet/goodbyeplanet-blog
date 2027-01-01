@@ -1,0 +1,58 @@
+{
+  "post": "mcp-rag-semantic-code-search",
+  "thesis": "Searching code by meaning and searching it by exact words each miss things, so semcode runs both and trusts what ranks high in the two together.",
+  "metaphor": "Two fields overlap. One is a dense mist of points, for meaning; the other holds a few sharp squares, for exact words. The results are the three worlds in the strip they share.",
+  "seed": 83,
+  "sky": { "stars": 50},
+  "layers": [
+    {
+      "swarm": {
+        "n": 1500,
+        "at": [-0.29, 0],
+        "x": "0.4*sqrt(t)*cos(i*2.399963)",
+        "y": "0.4*sqrt(t)*sin(i*2.399963)",
+        "r": "0.0022 + 0.003*pow(noise(x*9, y*9, 1), 2)*2",
+        "ramp": ["ink"],
+        "alpha": 0.8
+      }
+    },
+    {
+      "swarm": {
+        "n": 44,
+        "at": [0.29, 0],
+        "form": "box",
+        "x": "0.37*sqrt((i + 0.5)/44)*cos(i*2.399963) + 0.03*(rand(i, 1) - 0.5)",
+        "y": "0.37*sqrt((i + 0.5)/44)*sin(i*2.399963) + 0.03*(rand(i, 2) - 0.5)",
+        "r": "(0.007 + 0.009*h)*(hypot(x + 0.58, y) > 0.42)",
+        "ramp": ["ink"]
+      }
+    },
+    { "shape": { "at": [-0.29, 0], "inside": "0.003 - abs(hypot(x, y) - 0.4)", "ramp": ["ink"], "alpha": 1} },
+    { "shape": { "at": [0.29, 0], "inside": "0.003 - abs(hypot(x, y) - 0.4)", "ramp": ["ink"], "alpha": 1} },
+    { "shape": { "at": [0, 0.1], "inside": "0.099 - hypot(x, y)", "ramp": ["paper"] } },
+    { "shape": { "at": [0, -0.06], "inside": "0.069 - hypot(x, y)", "ramp": ["paper"] } },
+    { "shape": { "at": [0, -0.17], "inside": "0.049999999999999996 - hypot(x, y)", "ramp": ["paper"] } },
+    {
+      "planet": {
+        "at": [0, 0.1],
+        "r": 0.085,
+        "shells": [{"relief": 0.4, "crust": "0.15 + 0.7*fbm(x*2.5, y*2.5, z*2.5, 5)", "ramp": ["black", "coal", "ash"]}]
+      }
+    },
+    {
+      "planet": {
+        "at": [0, -0.06],
+        "r": 0.055,
+        "shells": [{"relief": 0.4, "crust": "0.15 + 0.7*fbm(x*2.5, y*2.5, z*2.5, 5)", "ramp": ["black", "coal", "ash"]}]
+      }
+    },
+    {
+      "planet": {
+        "at": [0, -0.17],
+        "r": 0.036,
+        "shells": [{"relief": 0.4, "crust": "0.15 + 0.7*fbm(x*2.5, y*2.5, z*2.5, 5)", "ramp": ["black", "coal", "ash"]}]
+      }
+    }
+  ],
+  "rocket": { "path": [[0.58, 0.3], [0.68, 0.36], [0.8, 0.4]], "size": 0.045}
+}

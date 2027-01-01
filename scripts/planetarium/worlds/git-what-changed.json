@@ -1,0 +1,25 @@
+{
+  "post": "git-what-changed",
+  "thesis": "After two weeks away you do not need every pull request: one command shows only what changed since you left.",
+  "metaphor": "The same moon on fourteen nights, two weeks in two rows. What was already there stays dark, and only what has changed since is lit.",
+  "seed": 3,
+  "let": {
+    "column": "floor(x/0.243 + 3.5)",
+    "row": "pick(y > 0.03, 0, 1)",
+    "day": "row*7 + column",
+    "u": "x - (column - 3)*0.243",
+    "v": "y - pick(row == 0, 0.165, -0.105)"
+  },
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "shape": {
+        "inside": "0.105 - hypot(u, v) - 10*(abs(day - 6.5) > 7 || abs(column - 3) > 3)",
+        "tone": "pick(u > cos(pi*(day + 0.7)/14.4)*sqrt(max(0, 0.011025 - v*v)), 0.72 + 0.5*(fbm(u*26, v*26, day, 4) - 0.5) - 0.25*smoothstep(0.1, 0, cell(u*22, v*22, 3)), 0.06 + 0.12*fbm(u*26, v*26, day, 4))",
+        "ramp": ["black", "coal", "ash", "white"]
+      }
+    },
+    { "shape": { "inside": "0.0018 - abs(hypot(u, v) - 0.105) - 10*(abs(column - 3) > 3)", "ramp": ["ink"] } }
+  ],
+  "rocket": { "path": [[0.3, -0.44], [-0.3, -0.42], [-0.7, -0.38]], "size": 0.045}
+}

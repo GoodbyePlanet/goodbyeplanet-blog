@@ -6,8 +6,6 @@ authors:
   - Nemanja
 ---
 
-{{< themeimg src="prompt-caching.webp" alt="Click to zoom" >}}
-
 **Prompt caching** is an LLM optimization technique that saves intermediate state for the beginning of a prompt, so the model doesn't have to recompute it when later requests start the same way. API providers offer discounted rates for those reused tokens, and responses can start sooner.
 
 The confusing part is that this is saved work reused at two levels. The **KV cache** avoids recomputing earlier tokens while the model generates a reply. **Prompt caching** makes that state reusable across separate requests. Let's see what each one is and where it sits.

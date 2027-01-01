@@ -1,0 +1,50 @@
+{
+  "post": "lobotomized-owl",
+  "thesis": "One strange-looking selector gives every element the same space above it, except the first, which has nothing to keep its distance from.",
+  "metaphor": "An owl made of two staring moons, with the rocket for a beak. Its body is a stack of bars, and every bar after the first keeps exactly the same gap above it.",
+  "seed": 2,
+  "sky": { "stars": 90},
+  "layers": [
+    { "shape": { "inside": "0.018*(1.25 - abs(x)*1.5) - segment(abs(x), y, 0.05, 0.27, 0.43, 0.42)", "ramp": ["ink"] } },
+    {
+      "planet": {
+        "at": [-0.235, 0.12],
+        "r": 0.215,
+        "halo": { "ink": "smoke", "size": 0.2, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.25,
+            "crust": "pick(hypot(x, y) < 0.42, 0, 0.45 + 0.5*noise(atan2(y, x)*9, hypot(x, y)*2, 1) - 0.5*smoothstep(0.8, 1, hypot(x, y)))",
+            "ramp": ["black", "stone", "bone", "white"]
+          }
+        ]
+      }
+    },
+    {
+      "planet": {
+        "at": [0.235, 0.12],
+        "r": 0.215,
+        "halo": { "ink": "smoke", "size": 0.2, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.25,
+            "crust": "pick(hypot(x, y) < 0.42, 0, 0.45 + 0.5*noise(atan2(y, x)*9, hypot(x, y)*2, 1) - 0.5*smoothstep(0.8, 1, hypot(x, y)))",
+            "ramp": ["black", "stone", "bone", "white"]
+          }
+        ]
+      }
+    },
+    { "swarm": { "n": 2, "x": "pick(i == 0, -0.265, 0.205)", "y": 0.165, "r": 0.022, "ramp": ["white"] } },
+    {
+      "swarm": {
+        "n": 5,
+        "form": "box",
+        "y": "-0.17 - 0.064*i",
+        "r": 0.019,
+        "wide": "choose(i, 13, 15, 13.5, 10, 5)",
+        "ramp": ["ink"]
+      }
+    }
+  ],
+  "rocket": { "path": [[0, 0.42], [0, 0.2], [0, 0]], "size": 0.07}
+}

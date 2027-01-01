@@ -1,0 +1,72 @@
+{
+  "post": "structured-clone",
+  "thesis": "A deep clone copies everything down to the innermost object, so the two share nothing, though functions and prototypes do not survive the trip.",
+  "metaphor": "Two identical worlds, opened up to show that the copy has its own layers and its own core. Only the ring of the original did not come along.",
+  "seed": 11,
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "planet": {
+        "at": [-0.41, -0.01],
+        "r": 0.29,
+        "roll": -8,
+        "tip": 12,
+        "halo": { "ink": "smoke", "size": 0.2, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.3,
+            "solid": "!(lon > -0.15 && lon < 1.5 && lat > -0.05)",
+            "crust": "0.15 + 0.6*(fract(lat*4 + 0.3*fbm(x*3, y*3, z*3, 3)) < 0.4) + 0.2*fbm(x*6, y*6, z*6, 3)",
+            "ramp": ["black", "coal", "stone", "ash"]
+          },
+          {
+            "r": 0.74,
+            "relief": 0.3,
+            "solid": "!(lon > 0.1 && lon < 1.5 && lat > 0.1)",
+            "crust": "0.5 + 0.5*fbm(x*6, y*6, z*6, 4)",
+            "ramp": ["coal", "ash", "bone"]
+          },
+          { "r": 0.46, "crust": "0.2*(crack(x*3, y*3, z*3) > 0.12)", "glow": 0.9, "ramp": ["white", "black"] }
+        ]
+      }
+    },
+    {
+      "planet": {
+        "at": [0.41, -0.01],
+        "r": 0.29,
+        "roll": -8,
+        "tip": 12,
+        "halo": { "ink": "smoke", "size": 0.2, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.3,
+            "solid": "!(lon > -0.15 && lon < 1.5 && lat > -0.05)",
+            "crust": "0.15 + 0.6*(fract(lat*4 + 0.3*fbm(x*3, y*3, z*3, 3)) < 0.4) + 0.2*fbm(x*6, y*6, z*6, 3)",
+            "ramp": ["black", "coal", "stone", "ash"]
+          },
+          {
+            "r": 0.74,
+            "relief": 0.3,
+            "solid": "!(lon > 0.1 && lon < 1.5 && lat > 0.1)",
+            "crust": "0.5 + 0.5*fbm(x*6, y*6, z*6, 4)",
+            "ramp": ["coal", "ash", "bone"]
+          },
+          { "r": 0.46, "crust": "0.2*(crack(x*3, y*3, z*3) > 0.12)", "glow": 0.9, "ramp": ["white", "black"] }
+        ]
+      }
+    },
+    {
+      "ring": {
+        "at": [-0.41, -0.01],
+        "inner": 0.345,
+        "outer": 0.44,
+        "tilt": 74,
+        "roll": -14,
+        "tone": "0.3 + 0.6*noise(d*9, 0, 0)",
+        "alpha": "noise(d*14, 3, 0) > 0.36",
+        "ramp": ["stone", "ash", "bone"]
+      }
+    }
+  ],
+  "rocket": { "path": [[0.6, 0.18], [0.68, 0.28], [0.79, 0.38]], "size": 0.045}
+}

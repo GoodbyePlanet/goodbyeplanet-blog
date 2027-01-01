@@ -1,0 +1,21 @@
+{
+  "post": "vim-001",
+  "thesis": "Everyone gets stuck inside Vim, but there is a two-keystroke exit, and knowing it means leaving in style.",
+  "metaphor": "A sealed black planet of bricks with a bright treasure inside. One slot is open, and the rocket leaves through it rich, with glitter pouring out behind it.",
+  "seed": 3,
+  "light": [-0.65, 0.5, 0.55],
+  "sky": { "stars": 110 },
+  "layers": [
+    { "planet": { "at": [-0.15, -0.02], "r": 0.33, "roll": 24, "tip": 10,
+      "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5 },
+      "shells": [
+        { "relief": 0.35, "solid": "!(abs(lat - 0.12) < 0.24 && lon > 0.2 && lon < 1.1)",
+          "crust": "0.2 + 0.35*(fract(lat*5) > 0.06)*(fract(lon*2.5 + 0.5*mod(floor(lat*5), 2)) > 0.03) + 0.2*fbm(x*9, y*9, z*9, 3)", "ramp": ["black", "coal", "stone"] },
+        { "r": 0.84, "relief": 0.5, "crust": "1.1 - cell(x*9, y*9, z*9)", "glow": 0.9, "ramp": ["coal", "ash", "white"] }
+      ] } },
+    { "ring": { "at": [-0.15, -0.02], "inner": 0.42, "outer": 0.60, "tilt": 76, "roll": -17,
+      "tone": "0.25 + 0.6*noise(d*14, 0, 0) + 0.2*sin(a*3)", "alpha": "0.95*(noise(d*22, 4, 0) > 0.36)", "ramp": ["coal", "ash", "bone"] } },
+    { "swarm": { "n": 70, "x": "0.05 + 0.6*t + 0.05*(rand(i, 1) - 0.5)", "y": "0.11 + 0.1*t + 0.14*t*t + (rand(i, 2) - 0.5)*0.16*(1.1 - t)", "r": "0.004 + 0.009*h*h", "wide": "0.35 + 0.65*rand(i, 4)", "spin": "h*6", "form": "diamond", "tone": "rand(i, 5)", "ramp": ["smoke", "ink"] } }
+  ],
+  "rocket": { "path": [[0.04, 0.1], [0.4, 0.14], [0.7, 0.37]], "size": 0.06 }
+}

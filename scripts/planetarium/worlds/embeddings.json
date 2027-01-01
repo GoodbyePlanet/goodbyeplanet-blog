@@ -1,0 +1,38 @@
+{
+  "post": "embeddings",
+  "thesis": "Embeddings turn meaning into position: things that mean something similar end up next to each other in space.",
+  "metaphor": "A black planet with no ground, only marks. Dots gathered with dots, rings with rings, squares with squares and diamonds with diamonds, each kind its own continent, and two neighbours on one of them are joined as a pair.",
+  "seed": 21,
+  "let": {
+    "ballx": "0.42*sqrt(1 - pow(1 - 2*t, 2))*cos(i*2.399963)",
+    "bally": "0.42*(1 - 2*t)",
+    "ballz": "0.42*sqrt(1 - pow(1 - 2*t, 2))*sin(i*2.399963)",
+    "kind": "floor(cellid(x*3.6, y*3.6, z*3.6)*3.999)",
+    "inland": "smoothstep(0.03, 0.3, crack(x*3.6, y*3.6, z*3.6))",
+    "mark(k)": "pick(z < 0 || kind != k, 0, (0.0025 + 0.0085*inland)*(0.35 + 1.5*z))"
+  },
+  "sky": { "stars": 90 },
+  "layers": [
+    { "planet": { "at": [0.1, 0], "r": 0.43, "halo": { "ink": "smoke", "size": 0.2, "strength": 0.6 },
+      "shells": [ { "crust": 0.2, "ramp": ["black", "coal"] } ] } },
+    { "swarm": {
+      "n": 1900, "at": [0.1, 0], "roll": -18, "form": "dot", "x": "ballx", "y": "bally", "z": "ballz",
+      "r": "mark(0)", "tone": "0.25 + 1.8*z", "ramp": ["stone", "bone", "white"] } },
+    { "swarm": {
+      "n": 1900, "at": [0.1, 0], "roll": -18, "form": "hoop", "x": "ballx", "y": "bally", "z": "ballz",
+      "r": "mark(1)*1.15", "tone": "0.25 + 1.8*z", "ramp": ["stone", "bone", "white"] } },
+    { "swarm": {
+      "n": 1900, "at": [0.1, 0], "roll": -18, "form": "box", "x": "ballx", "y": "bally", "z": "ballz",
+      "r": "mark(2)*0.85", "tone": "0.25 + 1.8*z", "ramp": ["stone", "bone", "white"] } },
+    { "swarm": {
+      "n": 1900, "at": [0.1, 0], "roll": -18, "form": "diamond", "x": "ballx", "y": "bally", "z": "ballz",
+      "r": "mark(3)*1.25", "tone": "0.25 + 1.8*z", "ramp": ["stone", "bone", "white"] } },
+    { "swarm": {
+      "n": 2, "at": [0.1, 0], "x": "0.0 + 0.095*i", "y": "0.12 + 0.035*i", "r": 0.04, "ramp": ["black"],
+      "link": { "to": "i - 1", "width": 0.03, "ink": "black" } } },
+    { "swarm": {
+      "n": 2, "at": [0.1, 0], "x": "0.0 + 0.095*i", "y": "0.12 + 0.035*i", "r": 0.026, "ramp": ["white"],
+      "link": { "to": "i - 1", "width": 0.009, "ink": "white" } } }
+  ],
+  "rocket": { "path": [[-0.33, -0.2], [-0.55, -0.16], [-0.7, 0.1]], "size": 0.045 }
+}

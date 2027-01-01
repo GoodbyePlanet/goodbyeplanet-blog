@@ -1,0 +1,42 @@
+{
+  "post": "git-amend",
+  "thesis": "For a small correction you do not need a new commit: amend folds it into the last one, which then becomes a new commit with a new hash.",
+  "metaphor": "A chain of worlds, one per commit. A small stone drops into the last one, and that world is no longer the same: it has moved on, leaving a dotted outline where its old self was.",
+  "seed": 14,
+  "sky": { "stars": 90},
+  "layers": [
+    {
+      "swarm": {
+        "n": 4,
+        "form": "ball",
+        "x": "-0.76 + 0.29*i + 0.1*(i == 3)",
+        "y": "-0.26 + 0.085*i",
+        "r": "pick(i == 3, 0, 0.075)",
+        "tone": "0.5",
+        "ramp": ["coal", "ash", "bone"],
+        "link": { "width": 0.006, "ink": "ink" }
+      }
+    },
+    {
+      "swarm": { "n": 46, "at": [0.2, -0.03], "x": "0.27*cos(t*tau)", "y": "0.27*sin(t*tau)", "r": 0.0045, "ramp": ["ink"] }
+    },
+    {
+      "planet": {
+        "at": [0.33, 0.04],
+        "r": 0.27,
+        "roll": 18,
+        "halo": { "ink": "smoke", "size": 0.25, "strength": 0.5},
+        "shells": [
+          {
+            "relief": 0.45,
+            "crust": "fbm(x*1.6, lat*5 + 0.8*fbm(x*2, y*2, z*2, 4), z*1.6, 5)*1.5 - 0.25",
+            "ramp": ["black", "coal", "stone", "bone"]
+          }
+        ]
+      }
+    },
+    { "swarm": { "n": 13, "x": "0.74 - 0.19*t", "y": "0.43 - 0.19*t*t", "r": "0.003 + 0.003*t", "ramp": ["ink"] } },
+    { "swarm": { "n": 1, "form": "ball", "x": 0.53, "y": 0.235, "r": 0.042, "ramp": ["white"] } }
+  ],
+  "rocket": { "path": [[0.5, -0.2], [0.66, -0.3], [0.8, -0.14]], "size": 0.045}
+}

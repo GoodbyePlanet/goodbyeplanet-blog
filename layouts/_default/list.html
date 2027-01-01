@@ -33,25 +33,33 @@
         {{ $postTitle := .Title }}
         <article class="post-card">
             <a href="{{ .RelPermalink }}">
-                <div class="post-image">
-                    {{ $image := .Resources.GetMatch "featured-image*" }}
-                    {{ if not $image }}
-                    {{/* Cards always show the light variant: the grid keeps a
-                         light letterbox in both themes, and "<name>-dark.webp"
-                         sorts ahead of "<name>.webp", so a plain GetMatch would
-                         pick the dark one. See layouts/shortcodes/themeimg.html
-                         for the in-post, theme-aware pairing. */}}
-                    {{ range .Resources.Match "*.webp" }}
-                    {{ if and (not $image) (not (strings.Contains .Name "-dark.")) }}
-                    {{ $image = . }}
-                    {{ end }}
-                    {{ end }}
-                    {{ end }}
-
+                {{/* The card's image is "featured-image.webp", or else the first
+                     image of the post. When "<name>-dark.webp" sits next to it,
+                     both are rendered and CSS shows the one for the theme, as
+                     in layouts/shortcodes/themeimg.html. Dark variants sort
+                     ahead of their light ones, hence the explicit skip. */}}
+                {{ $image := false }}
+                {{ $resources := .Resources }}
+                {{ range slice "featured-image*" "*.webp" }}
+                {{ range $resources.Match . }}
+                {{ if and (not $image) (not (strings.Contains .Name "-dark.")) }}
+                {{ $image = . }}
+                {{ end }}
+                {{ end }}
+                {{ end }}
+                {{ $dark := false }}
+                {{ with $image }}
+                {{ $ext := path.Ext .Name }}
+                {{ with $resources.GetMatch (printf "%s-dark%s" (strings.TrimSuffix $ext .Name) $ext) }}
+                {{ $dark = . }}
+                {{ end }}
+                {{ end }}
+                <div class="post-image{{ if $dark }} post-image--themed{{ end }}">
                     {{ with $image }}
                     {{/* Process image: Resize to max 600px width and convert to WebP */}}
                     {{ $processed := .Resize "600x webp" }}
                     <img
+                            {{ if $dark }}class="theme-light-only"{{ end }}
                             src="{{ $processed.RelPermalink }}"
                             width="{{ $processed.Width }}"
                             height="{{ $processed.Height }}"
@@ -59,6 +67,18 @@
                             loading="lazy"
                             decoding="async"
                     >
+                    {{ with $dark }}
+                    {{ $processed := .Resize "600x webp" }}
+                    <img
+                            class="theme-dark-only"
+                            src="{{ $processed.RelPermalink }}"
+                            width="{{ $processed.Width }}"
+                            height="{{ $processed.Height }}"
+                            alt="{{ $postTitle }}"
+                            loading="lazy"
+                            decoding="async"
+                    >
+                    {{ end }}
                     {{ else }}
                     <div class="placeholder-image"></div>
                     {{ end }}

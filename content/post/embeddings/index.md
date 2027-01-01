@@ -6,8 +6,6 @@ authors:
     - Nemanja
 ---
 
-[![Click to zoom](embeddings.webp)](embeddings.webp)
-
 Definition: Embeddings are vectors that represent semantic meaning in a multi-dimensional space.
 
 Let's break this down:

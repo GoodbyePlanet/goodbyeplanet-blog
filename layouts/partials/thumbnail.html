@@ -1,0 +1,12 @@
+{{- /*
+  The post's planet (see scripts/planetarium) at the top of its page, in the
+  version for the current theme. The alt text is empty on purpose: the picture
+  is decoration, and the title right above it already names the post.
+*/ -}}
+{{- with .Resources.Get "featured-image.webp" -}}
+  <div class="post-thumbnail">
+    {{- $dark := $.Resources.Get "featured-image-dark.webp" -}}
+    <span{{ if $dark }} class="theme-light-only"{{ end }}>{{ partial "img.html" (dict "page" $ "src" "featured-image.webp" "alt" "") }}</span>
+    {{- if $dark }}<span class="theme-dark-only">{{ partial "img.html" (dict "page" $ "src" "featured-image-dark.webp" "alt" "") }}</span>{{ end -}}
+  </div>
+{{- end -}}

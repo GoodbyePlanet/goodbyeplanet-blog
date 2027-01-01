@@ -6,8 +6,6 @@ authors:
   - Nemanja
 ---
 
-{{< themeimg src="input-vs-output.webp" alt="Click to zoom" >}}
-
 Every AI provider charges you separately for input and output tokens, and output is the expensive half — four to eight
 times the input rate (Anthropic prices every Claude model at exactly x5 for output tokens). That gap isn't arbitrary. If
 you'd like to know why, this blog might be the one for you.
