@@ -6,8 +6,6 @@ authors:
   - Nemanja
 ---
 
-[![Click to zoom](llm-parameters.webp)](llm-parameters.webp)
-
 When working with Large Language Models via API, understanding the **temperature** and **top-p** parameters is essential
 for transforming basic text generation into precise, predictable, or highly creative outputs.
 

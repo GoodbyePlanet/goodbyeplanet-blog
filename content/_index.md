@@ -14,4 +14,5 @@ My goal is to share practical knowledge, real-world experiences, and lessons lea
 If something here helps you understand a concept faster or think about a problem differently,
 then this blog has done its job.
 
-All **Sketchnoting** images are generated with the *Gemini 3* model.
+Every post has its own **planet**: an *AI agent* reads the post and designs a world around its main idea, and a
+small program written in Go paints it in black and white.

@@ -14,9 +14,17 @@
     overflow: hidden;
 }
 
+/* An image with a dark variant matches the page in both themes, so it needs no
+   letterbox colour. */
+.post-image--themed {
+    background-color: transparent;
+}
+
 .post-image img {
     width: 100%;
     height: 100%;
+    /* The theme's `* + *` spacing would push the second (dark) image down. */
+    margin-top: 0;
     /* Contained and letterboxed inside the fixed 16/9 box above: the posts'
        images are wide diagrams, and `cover` sliced the labels off the top and
        bottom of the taller ones. The box keeps its height either way, which is
@@ -621,6 +629,17 @@ main .accent-teal {
 .post-img {
     height: auto;
     object-fit: contain;
+}
+
+/* The planet at the top of a post (see layouts/partials/thumbnail.html). The
+   margin reset undoes the theme's `* + *` spacing between its two versions. */
+.post-thumbnail * {
+    margin-top: 0;
+}
+
+.post-thumbnail .post-img {
+    display: block;
+    width: 100%;
 }
 
 a:has(> .post-img) {

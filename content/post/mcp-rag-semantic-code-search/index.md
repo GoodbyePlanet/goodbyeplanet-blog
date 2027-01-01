@@ -6,8 +6,6 @@ authors:
   - Nemanja
 ---
 
-[![Click to zoom](semcode.webp)](semcode.webp)
-
 #### Introduction
 
 This blog post explains the RAG (retrieval-augmented generation) pipeline behind

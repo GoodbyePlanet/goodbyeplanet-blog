@@ -6,7 +6,7 @@ resources/
 public/
 .vercel
 
-# Image originals: run scripts/optimize-images.py and commit the .webp
+# Image originals: convert them and commit the .webp, see README.md
 content/**/*.png
 content/**/*.jpg
 content/**/*.jpeg
